@@ -1,156 +1,199 @@
+
 {% extends "base.html" %}
+
+{% block title %}Order Details | BloomingDen{% endblock %}
 
 {% block content %}
 
-<div class="page-section">
+<div class="seller-order-detail">
 
-    <h1>Order #{{ order.id }}</h1>
+    <a href="{% url 'seller_orders' %}" class="seller-order-back">
+        <span aria-hidden="true">←</span> Back to Orders
+    </a>
 
-    <p>
-        Placed on {{ order.created_at|date:"M d, Y, g:i A" }}
-    </p>
+    <header class="seller-order-header">
+        <span class="seller-order-eyebrow">BLOOMINGDEN · SELLER SPACE</span>
+        <h1>Order Details</h1>
+        <p>
+            Placed on {{ order.created_at|date:"F d, Y" }}
+            <span class="seller-order-date-divider">·</span>
+            {{ order.created_at|date:"g:i A" }}
+        </p>
+        <div class="seller-order-heading-decoration" aria-hidden="true"></div>
+    </header>
 
-</div>
+    <div class="seller-order-layout">
 
+        <div class="seller-order-main">
 
-<div class="order-card">
+            <!-- Products -->
+            <section class="seller-order-card seller-order-products">
 
-    <h3>Customer Information</h3>
+                <div class="seller-order-card-heading">
+                    <div>
+                        <span class="seller-order-eyebrow">THE ORDER</span>
+                        <h2>Your Products</h2>
+                    </div>
+                    <span class="seller-order-item-count">
+                        {% with items=order.items.all %}
+                            {{ items|length }} item{{ items|length|pluralize }}
+                        {% endwith %}
+                    </span>
+                </div>
 
-    <table class="order-info-table">
+                <div class="seller-order-product-list">
 
-        <tr>
-            <th>Name</th>
-            <td>{{ order.name }}</td>
-        </tr>
+                    {% for item in order.items.all %}
+                        {% if item.seller == vendor %}
 
-        <tr>
-            <th>Phone</th>
-            <td>{{ order.phone }}</td>
-        </tr>
+                        <article class="seller-order-product">
 
-        <tr>
-            <th>Address</th>
-            <td>{{ order.address }}</td>
-        </tr>
+                            <div class="seller-order-product-image">
+                                {% if item.product and item.product.primary_image %}
+                                    <img
+                                        src="{{ item.product.primary_image.image.url }}"
+                                        alt="{{ item.product_name }}"
+                                    >
+                                {% else %}
+                                    <div class="seller-order-image-placeholder">
+                                        <span>BloomingDen</span>
+                                    </div>
+                                {% endif %}
+                            </div>
 
-    </table>
+                            <div class="seller-order-product-info">
+                                <h3>{{ item.product_name }}</h3>
+                                <p>Quantity: {{ item.quantity }}</p>
+                                <span class="seller-order-unit-price">
+                                    Rs. {{ item.unit_price }} each
+                                </span>
+                            </div>
 
-</div>
+                            <div class="seller-order-product-subtotal">
+                                <span>Subtotal</span>
+                                <strong>Rs. {{ item.subtotal }}</strong>
+                            </div>
 
+                        </article>
 
-<div class="order-card">
+                        {% endif %}
+                    {% endfor %}
 
-    <h3>Your Products in This Order</h3>
+                </div>
 
-    <div class="order-table-wrapper">
+            </section>
 
-        <table class="order-table">
+            <!-- Customer -->
+            <section class="seller-order-card">
 
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Quantity</th>
-                    <th>Unit Price</th>
-                    <th>Subtotal</th>
-                </tr>
-            </thead>
+                <div class="seller-order-card-heading">
+                    <div>
+                        <span class="seller-order-eyebrow">DELIVERY INFORMATION</span>
+                        <h2>Customer Details</h2>
+                    </div>
+                    <span class="seller-order-card-flower" aria-hidden="true">✳</span>
+                </div>
 
-            <tbody>
+                <div class="seller-order-customer-details">
 
-                {% for item in order.items.all %}
+                    <div class="seller-order-detail-row">
+                        <span>Customer</span>
+                        <strong>{{ order.name }}</strong>
+                    </div>
 
-                    {% if item.seller == vendor %}
+                    <div class="seller-order-detail-row">
+                        <span>Phone</span>
+                        <strong>{{ order.phone }}</strong>
+                    </div>
 
-                    <tr>
+                    <div class="seller-order-detail-row seller-order-address">
+                        <span>Delivery Address</span>
+                        <strong>{{ order.address }}</strong>
+                    </div>
 
-                        <td>
-                            {{ item.product_name }}
-                        </td>
+                </div>
 
-                        <td>
-                            {{ item.quantity }}
-                        </td>
+            </section>
 
-                        <td>
-                            Rs. {{ item.unit_price }}
-                        </td>
+        </div>
 
-                        <td>
-                            Rs. {{ item.subtotal }}
-                        </td>
+        <aside class="seller-order-sidebar">
 
-                    </tr>
+            <!-- Status -->
+            <section class="seller-order-card seller-order-status-card">
 
-                    {% endif %}
+                <span class="seller-order-eyebrow">ORDER PROGRESS</span>
+                <h2>Order Status</h2>
 
-                {% endfor %}
+                <div class="seller-order-current-status">
+                    <span class="seller-order-status-dot"></span>
+                    {{ order.get_order_status_display }}
+                </div>
 
-            </tbody>
+                {% if order.order_status == "delivered" %}
 
-        </table>
+                    <div class="seller-order-delivered-note">
+                        <strong>Successfully delivered</strong>
+                        <p>This order has been delivered. Its status is now final and can no longer be changed.</p>
+                    </div>
+
+                {% else %}
+
+                    <p class="seller-order-status-description">
+                        Keep the customer updated by changing the order status as it progresses.
+                    </p>
+
+                    <form method="post" class="seller-order-status-form">
+                        {% csrf_token %}
+
+                        <label for="order_status">Update status</label>
+
+                        <select name="order_status" id="order_status">
+                            {% for value, label in status_choices %}
+                                <option
+                                    value="{{ value }}"
+                                    {% if order.order_status == value %}selected{% endif %}
+                                >
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit" class="seller-order-update-btn">
+                            Update Order
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </section>
+
+            <!-- Payment -->
+            <section class="seller-order-card seller-order-payment-card">
+
+                <span class="seller-order-eyebrow">PAYMENT INFORMATION</span>
+                <h2>Payment</h2>
+
+                <div class="seller-order-payment-row">
+                    <span>Payment Method</span>
+                    <strong>{{ order.get_payment_method_display }}</strong>
+                </div>
+
+                <div class="seller-order-payment-row">
+                    <span>Payment Status</span>
+                    <strong>{{ order.get_payment_status_display }}</strong>
+                </div>
+
+                <div class="seller-order-payment-decoration" aria-hidden="true">
+                    A little care goes a long way.
+                </div>
+
+            </section>
+
+        </aside>
 
     </div>
 
 </div>
-
-
-<div class="order-card">
-
-    <h3>Payment</h3>
-
-    <table class="order-info-table">
-
-        <tr>
-            <th>Payment Method</th>
-            <td>{{ order.get_payment_method_display }}</td>
-        </tr>
-
-        <tr>
-            <th>Payment Status</th>
-            <td>{{ order.get_payment_status_display }}</td>
-        </tr>
-
-    </table>
-
-</div>
-
-{% if order.order_status == "delivered" %}
-
-    <div class="order-card">
-        <h3>Order Delivered</h3>
-        <p>This order has been delivered. Its status is now final.</p>
-    </div>
-
-{% else %}
-
-    <div class="order-card">
-        <h3>Update Order Status</h3>
-
-        <form method="post">
-            {% csrf_token %}
-
-            <select name="order_status">
-                {% for value, label in status_choices %}
-                    <option
-                        value="{{ value }}"
-                        {% if order.order_status == value %}selected{% endif %}
-                    >
-                        {{ label }}
-                    </option>
-                {% endfor %}
-            </select>
-
-            <button type="submit" class="btn" style="margin-top: 10px;">
-                Update Status
-            </button>
-        </form>
-    </div>
-
-{% endif %}
-
-<a href="{% url 'seller_orders' %}" class="back-link">
-    ← Back to Orders
-</a>
 
 {% endblock %}
