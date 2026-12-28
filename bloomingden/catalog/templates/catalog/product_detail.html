@@ -1,106 +1,191 @@
+
 {% extends "base.html" %}
 
 {% block content %}
 <div class="product-detail-page">
-    <a href="{% url 'product_list' %}" class="back-link">← Back to shop</a>
+
+    <a href="{% url 'product_list' %}" class="product-detail-back">
+        <span>←</span> Back to shop
+    </a>
 
     <section class="product-detail">
+
         <div class="product-gallery">
-            {% for image in product.images.all %}
-                {% if forloop.first %}
+            {% with main_image=product.primary_image %}
+
+                {% if main_image %}
                     <div class="detail-image main-detail-image">
-                        <a href="{{ image.image.url }}" class="image-lightbox-trigger">
-                            <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                        <a href="{{ main_image.image.url }}" class="image-lightbox-trigger">
+                            <img
+                                src="{{ main_image.image.url }}"
+                                alt="{{ main_image.alt_text|default:product.name }}"
+                            >
                         </a>
                     </div>
+
+                    {% for image in product.images.all %}
+                        {% if image.pk != main_image.pk %}
+                            <div class="detail-image thumbnail-detail-image">
+                                <a href="{{ image.image.url }}" class="image-lightbox-trigger">
+                                    <img
+                                        src="{{ image.image.url }}"
+                                        alt="{{ image.alt_text|default:product.name }}"
+                                    >
+                                </a>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
                 {% else %}
-                    <div class="detail-image thumbnail-detail-image">
-                        <a href="{{ image.image.url }}" class="image-lightbox-trigger">
-                            <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
-                        </a>
+                    <div class="product-no-image">
+                        No image available.
                     </div>
                 {% endif %}
-            {% empty %}
-                <div class="product-no-image">No image available.</div>
-            {% endfor %}
+
+            {% endwith %}
         </div>
 
         <div class="product-detail-info">
-            <p class="product-category">{{ product.category }}</p>
-            <h1>{{ product.name }}</h1>
-            <p class="detail-price">Rs. {{ product.price }}</p>
 
-            <div class="product-description">
-                <h3>A little about this plant</h3>
+            <div class="product-detail-heading">
+                <p class="product-category">{{ product.category }}</p>
+                <h1>{{ product.name }}</h1>
+                <p class="product-detail-seller">
+                    From <span>{{ product.seller.shop_name }}</span>
+                </p>
+            </div>
+
+            <div class="product-detail-price">
+                <span class="product-detail-price-label">Price</span>
+                <p>Rs. {{ product.price }}</p>
+            </div>
+
+            <div class="product-detail-description">
+                <span class="product-detail-section-label">THE DETAILS</span>
+                <h2>A little about this plant</h2>
                 <p>{{ product.description|linebreaksbr }}</p>
             </div>
 
-            <div class="product-meta">
-                <p>
-                    <strong>Condition</strong>
-                    <span>{{ product.get_condition_display }}</span>
-                </p>
+            <div class="product-detail-meta">
 
-                {% if product.stock > 0 and product.status == "active" %}
-                    <p class="in-stock">
-                        <strong>Availability</strong>
-                        <span>{{ product.stock }} in stock</span>
-                    </p>
-                {% elif product.status == "out_of_stock" or product.stock == 0 %}
-                    <p class="out-of-stock">
-                        <strong>Availability</strong>
-                        <span>Currently out of stock</span>
-                    </p>
-                {% else %}
-                    <p class="out-of-stock">
-                        <strong>Availability</strong>
-                        <span>Currently unavailable</span>
-                    </p>
-                {% endif %}
+                <div class="product-detail-meta-row">
+                    <span>Condition</span>
+                    <strong>{{ product.get_condition_display }}</strong>
+                </div>
+
+                <div class="product-detail-meta-row">
+                    <span>Availability</span>
+
+                    {% if product.stock > 0 and product.status == "active" %}
+                        <strong class="product-availability-in">
+                            {{ product.stock }} in stock
+                        </strong>
+                    {% elif product.status == "out_of_stock" or product.stock == 0 %}
+                        <strong class="product-availability-out">
+                            Currently out of stock
+                        </strong>
+                    {% else %}
+                        <strong class="product-availability-out">
+                            Currently unavailable
+                        </strong>
+                    {% endif %}
+                </div>
+
+                <div class="product-detail-meta-row">
+                    <span>Shop</span>
+                    <strong>{{ product.seller.shop_name }}</strong>
+                </div>
+
             </div>
 
-            {% if user.is_authenticated and user.profile.role == "buyer" and product.stock > 0 and product.status == "active" %}
-                <form action="{% url 'add_to_cart' product.pk %}" method="post">
-                    {% csrf_token %}
-                    <button type="submit" class="add-cart-btn">Add to Cart</button>
-                </form>
-            {% elif not user.is_authenticated and product.stock > 0 and product.status == "active" %}
-                <a href="{% url 'login' %}" class="btn">Log in to purchase</a>
-            {% endif %}
+            <div class="product-purchase-area">
+
+                {% if user.is_authenticated and user.profile.role == "buyer" and product.stock > 0 and product.status == "active" %}
+
+                    <form action="{% url 'add_to_cart' product.pk %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="product-purchase-btn">
+                            Add to Cart <span>→</span>
+                        </button>
+                    </form>
+
+                {% elif not user.is_authenticated and product.stock > 0 and product.status == "active" %}
+
+                    <a href="{% url 'login' %}" class="product-purchase-btn">
+                        Log in to purchase <span>→</span>
+                    </a>
+
+                {% elif product.stock == 0 or product.status == "out_of_stock" %}
+
+                    <button type="button" class="product-purchase-btn product-purchase-disabled" disabled>
+                        Currently out of stock
+                    </button>
+
+                {% else %}
+
+                    <button type="button" class="product-purchase-btn product-purchase-disabled" disabled>
+                        Currently unavailable
+                    </button>
+
+                {% endif %}
+
+                <p class="product-purchase-note">
+                    A little green goes a long way.
+                </p>
+
+            </div>
+
         </div>
     </section>
 
     {% if related_products %}
         <section class="related-products">
-            <h2>You might also like</h2>
+
+            <div class="related-products-heading">
+                <div>
+                    <span class="product-detail-section-label">MORE TO EXPLORE</span>
+                    <h2>You might also like</h2>
+                </div>
+                <a href="{% url 'product_list' %}">View all plants →</a>
+            </div>
 
             <div class="product-grid">
+
                 {% for item in related_products %}
                     <article class="product-card">
-                        {% with image=item.images.first %}
-                            {% if image %}
-                                <a href="{% url 'product_detail' item.slug %}" class="product-image-link">
+
+                        {% with image=item.primary_image %}
+                            <a href="{% url 'product_detail' item.slug %}" class="product-image-link">
+                                {% if image %}
                                     <img
                                         src="{{ image.image.url }}"
                                         alt="{{ image.alt_text|default:item.name }}"
                                         class="product-image"
                                     >
-                                </a>
-                            {% endif %}
+                                {% else %}
+                                    <span class="related-no-image">No image available</span>
+                                {% endif %}
+                            </a>
                         {% endwith %}
 
                         <div class="product-card-content">
+                            <p class="product-category">{{ item.category }}</p>
+
                             <h3>
                                 <a href="{% url 'product_detail' item.slug %}">
                                     {{ item.name }}
                                 </a>
                             </h3>
+
                             <p class="product-price">Rs. {{ item.price }}</p>
                         </div>
+
                     </article>
                 {% endfor %}
+
             </div>
         </section>
     {% endif %}
+
 </div>
 {% endblock %}
