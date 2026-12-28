@@ -5,7 +5,7 @@
 <div class="product-detail-page">
 
     <a href="{% url 'product_list' %}" class="product-detail-back">
-        <span>←</span> Back to shop
+        Back to shop
     </a>
 
     <section class="product-detail">
@@ -46,9 +46,8 @@
         </div>
 
         <div class="product-detail-info">
-
             <div class="product-detail-heading">
-                <p class="product-category">{{ product.category }}</p>
+                <p class="product-category">{{ product.category.name }}</p>
                 <h1>{{ product.name }}</h1>
                 <p class="product-detail-seller">
                     From <span>{{ product.seller.shop_name }}</span>
@@ -112,7 +111,7 @@
                 {% elif not user.is_authenticated and product.stock > 0 and product.status == "active" %}
 
                     <a href="{% url 'login' %}" class="product-purchase-btn">
-                        Log in to purchase <span>→</span>
+                        Log in to purchase <span></span>
                     </a>
 
                 {% elif product.stock == 0 or product.status == "out_of_stock" %}
@@ -146,7 +145,7 @@
                     <span class="product-detail-section-label">MORE TO EXPLORE</span>
                     <h2>You might also like</h2>
                 </div>
-                <a href="{% url 'product_list' %}">View all plants →</a>
+                <a href="{% url 'product_list' %}">View all plants </a>
             </div>
 
             <div class="product-grid">
