@@ -1,15 +1,39 @@
 {% extends "base.html" %}
+
 {% block content %}
+<div class="listing-delete-page">
 
-<div class="page-section">
-    <h1>Delete Listing</h1>
-    <p>Are you sure you want to delete "{{ listing.name }}"?</p>
+    <a href="{% url 'my_listings' %}" class="back-link">
+        ← Back to my listings
+    </a>
 
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit" class="btn">Confirm Delete</button>
-        <a href="{% url 'my_listings' %}">Cancel</a>
-    </form>
+    <section class="listing-delete-container">
+
+        <p class="section-eyebrow">Manage your listings</p>
+
+        <h1>Remove this listing?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ listing.name }}</strong>?
+        </p>
+
+        <p class="delete-warning">
+            This action cannot be undone.
+        </p>
+
+        <form method="post" class="listing-delete-actions">
+            {% csrf_token %}
+
+            <button type="submit" class="btn">
+                Confirm delete
+            </button>
+
+            <a href="{% url 'my_listings' %}" class="back-link">
+                Cancel
+            </a>
+        </form>
+
+    </section>
 </div>
-
 {% endblock %}

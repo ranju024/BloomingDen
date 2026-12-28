@@ -1,37 +1,78 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block content %}
-<div class="page-section" style="display:flex; justify-content:space-between; align-items:center;">
-  <h1>Plant marketplace</h1>
-  {% if user.is_authenticated and user.profile.role == "seller" %}
-    <a href="{% url 'listing_create' %}" class="btn">Sell a plant</a>
-  {% endif %}
-</div>
-<form method="get" class="filter-bar">
-  <select name="condition">
-    <option value="">Any condition</option>
-    <option value="new" {% if condition == 'new' %}selected{% endif %}>New</option>
-    <option value="like_new" {% if condition == 'like_new' %}selected{% endif %}>Like New</option>
-    <option value="good" {% if condition == 'good' %}selected{% endif %}>Good</option>
-    <option value="fair" {% if condition == 'fair' %}selected{% endif %}>Fair</option>
-  </select>
-  <input type="text" name="min_price" placeholder="Min price" value="{{ min_price }}">
-  <input type="text" name="max_price" placeholder="Max price" value="{{ max_price }}">
-  <button type="submit" class="btn">Filter</button>
-</form>
-<div class="product-grid">
-  {% for listing in listings %}
-  <div class="product-card">
-    <a href="{% url 'listing_detail' listing.pk %}">
-      {% if listing.image %}
-        <img src="{{ listing.image.url }}" alt="{{ listing.name }}">
-      {% else %}
-        <img src="{% static 'images/no-image.jpg' %}" alt="No image available">
-      {% endif %}
-      <h3>{{ listing.name }}</h3>
-    </a>
-    <p class="price">Rs. {{ listing.price }} · {{ listing.get_condition_display }}</p>
-  </div>
-  {% endfor %}
+<div class="marketplace-page">
+
+    <section class="marketplace-header">
+        <div>
+            <p class="section-eyebrow">Give plants another home</p>
+            <h1>The Plant Marketplace</h1>
+            <p>Discover pre-loved plants looking for a new place to grow.</p>
+        </div>
+
+        {% if user.is_authenticated and user.profile.role == "seller" %}
+            <a href="{% url 'listing_create' %}" class="btn">
+                List a plant
+            </a>
+        {% endif %}
+    </section>
+
+    <form method="get" class="marketplace-filter">
+        <select name="condition">
+            <option value="">Any condition</option>
+            <option value="new" {% if condition == 'new' %}selected{% endif %}>New</option>
+            <option value="like_new" {% if condition == 'like_new' %}selected{% endif %}>Like New</option>
+            <option value="good" {% if condition == 'good' %}selected{% endif %}>Good</option>
+            <option value="fair" {% if condition == 'fair' %}selected{% endif %}>Fair</option>
+        </select>
+
+        <input
+            type="text"
+            name="min_price"
+            placeholder="Minimum price"
+            value="{{ min_price }}"
+        >
+
+        <input
+            type="text"
+            name="max_price"
+            placeholder="Maximum price"
+            value="{{ max_price }}"
+        >
+
+        <button type="submit" class="btn">Apply filters</button>
+    </form>
+
+    <div class="product-grid marketplace-grid">
+        {% for listing in listings %}
+            <article class="product-card marketplace-card">
+              <a href="{% url 'listing_detail' listing.pk %}" class="product-image-link">
+                {% if listing.image %}
+                    <img src="{{ listing.image.url }}" alt="{{ listing.name }}" class="product-image">
+                {% else %}
+                    <img src="{% static 'images/no-image.jpg' %}" alt="No image available" class="product-image">
+                {% endif %}
+              </a>
+
+                <div class="product-card-content">
+                    <h3>
+                        <a href="{% url 'listing_detail' listing.pk %}">
+                            {{ listing.name }}
+                        </a>
+                    </h3>
+
+                    <p class="product-price">Rs. {{ listing.price }}</p>
+                    <p class="listing-condition">{{ listing.get_condition_display }}</p>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <p>No plants found matching your filters.</p>
+                <a href="{% url 'listing_list' %}">Clear filters</a>
+            </div>
+        {% endfor %}
+    </div>
+
 </div>
 {% endblock %}

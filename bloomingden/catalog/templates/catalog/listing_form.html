@@ -1,19 +1,46 @@
 {% extends "base.html" %}
+
 {% block content %}
+<div class="listing-form-page">
 
-<div class="page-section">
-    <h1>
-        {% if listing %}Edit Listing{% else %}List a Plant for Sale{% endif %}
-    </h1>
+    <a href="{% url 'my_listings' %}" class="back-link">
+        ← Back to my listings
+    </a>
+
+    <section class="listing-form-container">
+
+        <p class="section-eyebrow">Plant marketplace</p>
+
+        <h1>
+            {% if listing %}
+                Edit your listing
+            {% else %}
+                Give your plant a new home
+            {% endif %}
+        </h1>
+
+        <p class="form-intro">
+            {% if listing %}
+                Update the details of your plant listing below.
+            {% else %}
+                Share a little information about the plant you want to sell.
+            {% endif %}
+        </p>
+
+        <form method="post" enctype="multipart/form-data" class="listing-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn">
+                {% if listing %}
+                    Save changes
+                {% else %}
+                    Publish listing
+                {% endif %}
+            </button>
+        </form>
+
+    </section>
 </div>
-
-<form method="post" enctype="multipart/form-data" style="max-width: 480px;">
-    {% csrf_token %}
-    {{ form.as_p }}
-
-    <button type="submit" class="btn">
-        {% if listing %}Save Changes{% else %}Publish Listing{% endif %}
-    </button>
-</form>
-
 {% endblock %}

@@ -1,23 +1,39 @@
 {% extends "base.html" %}
+
 {% block content %}
-<div class="page-section">
-  <h1>Conversation about {{ conversation.listing.name }}</h1>
-  <a href="{% url 'conversation_list' %}" class="back-link tight">← Back to inbox</a>
-</div>
+<div class="conversation-page">
 
-<div class="message-thread">
-  {% for message in conversation.messages.all %}
-    <div class="message-bubble {% if message.sender == request.user %}mine{% endif %}">
-      <p class="sender">{{ message.sender.username }}</p>
-      <p>{{ message.body }}</p>
-      <p class="timestamp">{{ message.created_at|date:"M d, g:i A" }}</p>
+    <div class="page-section">
+        <h1>Conversation about {{ conversation.listing.name }}</h1>
+        <a href="{% url 'conversation_list' %}" class="back-link">
+            ← Back to inbox
+        </a>
     </div>
-  {% endfor %}
-</div>
 
-<form method="post" style="margin-top: 20px;">
-    {% csrf_token %}
-    <textarea name="body" placeholder="Write a message..." required></textarea>
-    <button type="submit" class="btn" style="margin-top: 10px;">Send</button>
-</form>
+    <div class="message-thread conversation-thread">
+        {% for message in conversation.messages.all %}
+            <div class="message-bubble {% if message.sender == request.user %}mine{% endif %}">
+                <p class="sender">{{ message.sender.username }}</p>
+                <p>{{ message.body }}</p>
+                <p class="timestamp">{{ message.created_at|date:"M d, g:i A" }}</p>
+            </div>
+        {% empty %}
+            <p>No messages yet. Start the conversation.</p>
+        {% endfor %}
+    </div>
+
+    <div class="conversation-compose">
+        <form method="post">
+            {% csrf_token %}
+            <textarea
+                name="body"
+                placeholder="Write a message..."
+                required
+            ></textarea>
+
+            <button type="submit" class="btn">Send message</button>
+        </form>
+    </div>
+
+</div>
 {% endblock %}

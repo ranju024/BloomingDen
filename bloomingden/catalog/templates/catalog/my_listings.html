@@ -2,55 +2,85 @@
 {% load static %}
 
 {% block content %}
+<div class="my-listings-page">
 
-<div class="page-section">
-    <h1>My Listings</h1>
-    <a href="{% url 'listing_create' %}" class="btn">Sell a Plant</a>
-</div>
+    <section class="page-section my-listings-header">
+        <div>
+            <p class="section-eyebrow">Your plants, your listings</p>
+            <h1>My Listings</h1>
+        </div>
 
-<div class="product-grid">
-    {% for listing in listings %}
-    <div class="product-card">
-
-        <a href="{% url 'listing_detail' listing.pk %}">
-            {% if listing.image %}
-                <img src="{{ listing.image.url }}" alt="{{ listing.name }}">
-            {% else %}
-                <img src="{% static 'images/no-image.jpg' %}" alt="No image available">
-            {% endif %}
-            <h3>{{ listing.name }}</h3>
-        </a>
-
-        <p class="price">Rs. {{ listing.price }}</p>
-        <p>Status: {{ listing.get_status_display }}</p>
-        <p>Condition: {{ listing.get_condition_display }}</p>
-
-        <a href="{% url 'listing_edit' listing.pk %}" class="btn">
-            Edit
-        </a>
-
-        <a href="{% url 'listing_delete' listing.pk %}" class="btn">
-            Delete
-        </a>
-
-        {% if listing.status == "available" %}
-            <form action="{% url 'mark_sold' listing.pk %}" method="post">
-                {% csrf_token %}
-                <button type="submit" class="btn">Mark as Sold</button>
-            </form>
-        {% else %}
-            <p>Sold</p>
-        {% endif %}
-
-    </div>
-    {% empty %}
-    <div class="empty-state">
-        <p>You haven't listed any plants yet.</p>
         <a href="{% url 'listing_create' %}" class="btn">
-            Sell your first plant
+            List a plant
         </a>
-    </div>
-    {% endfor %}
-</div>
+    </section>
 
+    <div class="product-grid marketplace-grid">
+
+        {% for listing in listings %}
+            <article class="product-card marketplace-card">
+
+                <a href="{% url 'listing_detail' listing.pk %}" class="product-image-link">
+                    {% if listing.image %}
+                        <img
+                            src="{{ listing.image.url }}"
+                            alt="{{ listing.name }}"
+                            class="product-image"
+                        >
+                    {% else %}
+                        <img
+                            src="{% static 'images/no-image.jpg' %}"
+                            alt="No image available"
+                            class="product-image"
+                        >
+                    {% endif %}
+                </a>
+
+                <div class="product-card-content">
+                    <h3>
+                        <a href="{% url 'listing_detail' listing.pk %}">
+                            {{ listing.name }}
+                        </a>
+                    </h3>
+
+                    <p class="product-price">Rs. {{ listing.price }}</p>
+
+                    <div class="listing-card-meta">
+                        <p>{{ listing.get_condition_display }}</p>
+                        <p>Status: {{ listing.get_status_display }}</p>
+                    </div>
+
+                    <div class="listing-card-actions">
+                        <a href="{% url 'listing_edit' listing.pk %}" class="btn">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'listing_delete' listing.pk %}" class="btn">
+                            Delete
+                        </a>
+
+                        {% if listing.status == "available" %}
+                            <form action="{% url 'mark_sold' listing.pk %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn">
+                                    Mark as sold
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </article>
+
+        {% empty %}
+            <div class="empty-state">
+                <p>You haven't listed any plants yet.</p>
+                <a href="{% url 'listing_create' %}" class="btn">
+                    Sell your first plant
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+</div>
 {% endblock %}

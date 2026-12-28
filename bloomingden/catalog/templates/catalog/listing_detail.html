@@ -2,12 +2,16 @@
 {% load static %}
 
 {% block content %}
-<div class="product-detail-page">
-    <a href="{% url 'listing_list' %}" class="back-link">← Back to marketplace</a>
+<div class="product-detail-page marketplace-detail-page">
 
-    <div class="product-detail">
+    <a href="{% url 'listing_list' %}" class="back-link">
+        ← Back to marketplace
+    </a>
+
+    <section class="product-detail">
+
         <div class="product-gallery">
-            <div class="detail-image">
+            <div class="detail-image main-detail-image">
                 {% if listing.image %}
                     <a href="{{ listing.image.url }}" class="image-lightbox-trigger">
                         <img src="{{ listing.image.url }}" alt="{{ listing.name }}">
@@ -19,37 +23,59 @@
         </div>
 
         <div class="product-detail-info">
+            <p class="product-category">Pre-loved plant</p>
             <h1>{{ listing.name }}</h1>
+
             <p class="detail-price">Rs. {{ listing.price }}</p>
 
-            <div class="product-meta">
-                <p><strong>Condition:</strong> {{ listing.get_condition_display }}</p>
-                <p><strong>Status:</strong> {{ listing.get_status_display }}</p>
-                <p><strong>Seller:</strong> {{ listing.seller.user.username }}</p>
-            </div>
-
             <div class="product-description">
-                <h3>Description</h3>
-                <p>{{ listing.description }}</p>
+                <h3>About this plant</h3>
+                <p>{{ listing.description|linebreaksbr }}</p>
             </div>
 
-            {% if user.is_authenticated %}
-                {% if user.vendor == listing.seller %}
-                    {% if listing.status == "available" %}
-                        <form action="{% url 'mark_sold' listing.pk %}" method="post">
-                            {% csrf_token %}
-                            <button type="submit" class="btn">Mark as sold</button>
-                        </form>
+            <div class="product-meta">
+                <p>
+                    <strong>Condition</strong>
+                    <span>{{ listing.get_condition_display }}</span>
+                </p>
+
+                <p>
+                    <strong>Status</strong>
+                    <span>{{ listing.get_status_display }}</span>
+                </p>
+
+                <p>
+                    <strong>Seller</strong>
+                    <span>{{ listing.seller.user.username }}</span>
+                </p>
+            </div>
+
+            <div class="listing-actions">
+                {% if user.is_authenticated %}
+                    {% if user.vendor == listing.seller %}
+                        {% if listing.status == "available" %}
+                            <form action="{% url 'mark_sold' listing.pk %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn">
+                                    Mark as sold
+                                </button>
+                            </form>
+                        {% endif %}
+                    {% elif listing.status == "available" %}
+                        <a href="{% url 'start_conversation' listing.pk %}" class="btn">
+                            Message seller
+                        </a>
                     {% endif %}
-                {% elif listing.status == "available" %}
-                    <a href="{% url 'start_conversation' listing.pk %}" class="btn">Message seller</a>
+                {% else %}
+                    {% if listing.status == "available" %}
+                        <a href="{% url 'login' %}" class="btn">
+                            Log in to message seller
+                        </a>
+                    {% endif %}
                 {% endif %}
-            {% else %}
-                {% if listing.status == "available" %}
-                    <a href="{% url 'login' %}" class="btn">Log in to message seller</a>
-                {% endif %}
-            {% endif %}
+            </div>
         </div>
-    </div>
+
+    </section>
 </div>
 {% endblock %}
