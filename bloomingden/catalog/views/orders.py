@@ -45,6 +45,12 @@ def seller_order_detail(request, pk):
     )
 
     if request.method == "POST":
+        if order.order_status == "delivered":
+            messages.error(
+                request,
+                "This order has already been delivered. Its status cannot be changed."
+            )
+            return redirect("seller_order_detail", pk=order.pk)
         new_status = request.POST.get("order_status")
         valid_statuses = dict(Order.ORDER_STATUS_CHOICES)
         
