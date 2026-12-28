@@ -7,11 +7,19 @@
     <div class="product-detail">
         <div class="product-gallery">
             {% for image in product.images.all %}
-                <div class="detail-image">
-                    <a href="{{ image.image.url }}" class="image-lightbox-trigger">
-                        <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
-                    </a>
-                </div>
+                {% if forloop.first %}
+                    <div class="detail-image main-detail-image">
+                        <a href="{{ image.image.url }}" class="image-lightbox-trigger">
+                            <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="detail-image thumbnail-detail-image">
+                        <a href="{{ image.image.url }}" class="image-lightbox-trigger">
+                            <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                        </a>
+                    </div>
+                {% endif %}
             {% empty %}
                 <div class="product-no-image">No image available.</div>
             {% endfor %}
