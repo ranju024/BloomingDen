@@ -5,7 +5,7 @@ from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.decorators import login_required
-from django.db.models import Q
+from django.db.models import Q, Count
 from django.db import transaction
 from django.urls import reverse
 from decimal import Decimal, InvalidOperation
@@ -474,6 +474,56 @@ def my_listings(request):
     listings = PlantListing.objects.filter(seller=vendor).order_by('-created_at')
     return render(request, "catalog/my_listings.html", {"listings": listings})
 
+@seller_required
+def listing_edit(request, pk):
+    listing = get_object_or_404(
+        PlantListing,
+        pk=pk,
+        seller=request.user.vendor,
+    )
+
+    if request.method == "POST":
+        form = PlantListingForm(
+            request.POST,
+            request.FILES,
+            instance=listing,
+        )
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Listing updated successfully.")
+            return redirect("my_listings")
+    else:
+        form = PlantListingForm(instance=listing)
+
+    return render(
+        request,
+        "catalog/listing_form.html",
+        {
+            "form": form,
+            "listing": listing,
+        },
+    )
+
+
+@seller_required
+def listing_delete(request, pk):
+    listing = get_object_or_404(
+        PlantListing,
+        pk=pk,
+        seller=request.user.vendor,
+    )
+
+    if request.method == "POST":
+        listing.delete()
+        messages.success(request, "Listing deleted successfully.")
+        return redirect("my_listings")
+
+    return render(
+        request,
+        "catalog/listing_confirm_delete.html",
+        {"listing": listing},
+    )
 
 @require_POST
 @seller_required
@@ -558,6 +608,12 @@ def conversation_list(request):
     else:
         conversations = Conversation.objects.none()
 
+    conversations = conversations.annotate(
+        unread_count=Count(
+            "messages",
+            filter=Q(messages__is_read=False) & ~Q(messages__sender=request.user),
+        )
+    )
     return render(
         request,
         "catalog/conversation_list.html",
@@ -580,11 +636,20 @@ def conversation_detail(request, pk):
         return HttpResponse(status=403)
     
 
-    if request.method == 'POST':
-        body = request.POST.get('body', '').strip()
+    if request.method == "POST":
+        body = request.POST.get("body", "").strip()
+
         if body:
-            Message.objects.create(conversation=conversation, sender=request.user, body=body)
-        return redirect('conversation_detail', pk=pk)
+            Message.objects.create(
+                conversation=conversation,
+                sender=request.user,
+                body=body,
+            )
+            messages.success(request, "Message sent.")
+        else:
+            messages.error(request, "Message cannot be empty.")
+
+        return redirect("conversation_detail", pk=pk)
 
     # mark messages from the other person as read
     conversation.messages.exclude(sender=request.user).update(is_read=True)

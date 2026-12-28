@@ -33,14 +33,14 @@
                         <a href="{% url 'product_list' %}">Shop</a>
                         <a href="{% url 'listing_list' %}">Marketplace</a>
                         <a href="{% url 'my_orders' %}">My Orders</a>
-                        <a href="{% url 'conversation_list' %}">Inbox</a>
+                        <!-- <a href="{% url 'conversation_list' %}">Inbox</a> -->
 
                     {% elif user.profile.role == "seller" %}
                         <a href="{% url 'listing_list' %}">Marketplace</a>
                         <a href="{% url 'seller_dashboard' %}">Dashboard</a>
                         <a href="{% url 'my_listings' %}">My Listings</a>
                         <a href="{% url 'seller_orders' %}">Orders</a>
-                        <a href="{% url 'conversation_list' %}">Inbox</a>
+                        <!-- <a href="{% url 'conversation_list' %}">Inbox</a> -->
                     {% endif %}
 
                 {% else %}
@@ -62,6 +62,16 @@
                 </form>
 
                 {% if user.is_authenticated %}
+                    <a href="{% url 'conversation_list' %}"
+                        class="nav-icon inbox-icon"
+                        aria-label="Inbox">
+                            ✉
+                            {% if unread_message_count %}
+                                <span class="notification-badge">
+                                    {{ unread_message_count }}
+                                </span>
+                            {% endif %}
+                        </a>
                     {% if user.profile.role == "buyer" %}
                         <a href="{% url 'cart_detail' %}"
                           class="nav-icon" aria-label="Shopping cart">

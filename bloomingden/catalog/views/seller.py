@@ -1,4 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.db import transaction
+from django.contrib import messages
 
 from ..forms import ProductForm, ProductImageFormSet
 from ..decorators import seller_required
@@ -24,34 +26,27 @@ def seller_dashboard(request):
 
 @seller_required
 def add_product(request):
+    product = Product(seller=request.user.vendor)
 
     if request.method == "POST":
-        form = ProductForm(request.POST)
+        form = ProductForm(request.POST, instance=product)
+        formset = ProductImageFormSet(
+            request.POST,
+            request.FILES,
+            instance=product,
+        )
 
-        if form.is_valid():
-            product = form.save(commit=False)
-            product.seller = request.user.vendor
-            product.save()
-
-            formset = ProductImageFormSet(
-                request.POST,
-                request.FILES,
-                instance=product,
-            )
-
-            if formset.is_valid():
+        if form.is_valid() and formset.is_valid():
+            with transaction.atomic():
+                product = form.save()
+                formset.instance = product
                 formset.save()
-                return redirect("seller_dashboard")           
 
+            messages.success(request, "Product added successfully.")
             return redirect("seller_dashboard")
-        else:
-            image_formset = ProductImageFormSet(
-                request.POST,
-                request.FILES
-            )
     else:
-        form = ProductForm()
-        formset = ProductImageFormSet()
+        form = ProductForm(instance=product)
+        formset = ProductImageFormSet(instance=product)
 
     return render(
         request,

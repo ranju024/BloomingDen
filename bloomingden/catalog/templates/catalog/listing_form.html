@@ -1,11 +1,19 @@
 {% extends "base.html" %}
 {% block content %}
+
 <div class="page-section">
-  <h1>List a plant for sale</h1>
+    <h1>
+        {% if listing %}Edit Listing{% else %}List a Plant for Sale{% endif %}
+    </h1>
 </div>
+
 <form method="post" enctype="multipart/form-data" style="max-width: 480px;">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="btn">Publish listing</button>
+
+    <button type="submit" class="btn">
+        {% if listing %}Save Changes{% else %}Publish Listing{% endif %}
+    </button>
 </form>
+
 {% endblock %}

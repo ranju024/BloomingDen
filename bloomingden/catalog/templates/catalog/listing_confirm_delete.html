@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-section">
+    <h1>Delete Listing</h1>
+    <p>Are you sure you want to delete "{{ listing.name }}"?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Confirm Delete</button>
+        <a href="{% url 'my_listings' %}">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}
