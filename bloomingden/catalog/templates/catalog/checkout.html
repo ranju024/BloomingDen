@@ -1,42 +1,126 @@
+
 {% extends "base.html" %}
+
+{% block title %}Checkout | BloomingDen{% endblock %}
+
 {% block content %}
-<div class="page-section">
-  <h1>Checkout</h1>
+<div class="checkout-page">
+
+    <div class="checkout-heading">
+        <p class="checkout-eyebrow">Almost yours</p>
+        <h1>Checkout</h1>
+        <p>Just a few details before your plants find a new home.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <section class="checkout-form-section">
+            <div class="checkout-section-heading">
+                <span>01</span>
+                <h2>Delivery details</h2>
+            </div>
+
+            <form method="post" class="checkout-form">
+                {% csrf_token %}
+
+                <div class="checkout-field">
+                    <label for="checkout-name">Full name</label>
+                    <input
+                        type="text"
+                        id="checkout-name"
+                        name="name"
+                        placeholder="Your full name"
+                        required
+                    >
+                </div>
+
+                <div class="checkout-field">
+                    <label for="checkout-phone">Phone number</label>
+                    <input
+                        type="tel"
+                        id="checkout-phone"
+                        name="phone"
+                        placeholder="98XXXXXXXX"
+                        inputmode="tel"
+                        pattern="(\+977)?9[678][0-9]{8}"
+                        maxlength="14"
+                        required
+                    >
+                    <small>Enter a valid Nepali mobile number.</small>
+                </div>
+
+                <div class="checkout-field">
+                    <label for="checkout-address">Delivery address</label>
+                    <textarea
+                        id="checkout-address"
+                        name="address"
+                        rows="4"
+                        placeholder="Street, area, city..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="checkout-section-heading checkout-payment-heading">
+                    <span>02</span>
+                    <h2>Payment method</h2>
+                </div>
+
+                <div class="checkout-payment-options">
+                    <label class="checkout-payment-option">
+                        <input type="radio" name="payment_method" value="cod" checked>
+                        <span class="checkout-payment-copy">
+                            <strong>Cash on Delivery</strong>
+                            <small>Pay when your order arrives.</small>
+                        </span>
+                    </label>
+
+                    <label class="checkout-payment-option">
+                        <input type="radio" name="payment_method" value="esewa">
+                        <span class="checkout-payment-copy">
+                            <strong>eSewa</strong>
+                            <small>Pay securely through eSewa.</small>
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="checkout-submit-btn">
+                    Place order
+                </button>
+
+                <a href="{% url 'cart_detail' %}" class="checkout-back-link">
+                    Back to cart
+                </a>
+            </form>
+        </section>
+
+        <aside class="checkout-summary">
+            <p class="checkout-summary-eyebrow">Your selection</p>
+            <h2>Order summary</h2>
+
+            <div class="checkout-summary-items">
+                {% for item in items %}
+                    <div class="checkout-summary-item">
+                        <div class="checkout-summary-item-info">
+                            <strong>{{ item.name }}</strong>
+                            <span>Quantity: {{ item.quantity }}</span>
+                        </div>
+                        <span class="checkout-item-price">
+                            Rs. {{ item.price }} each
+                        </span>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="checkout-total">
+                <span>Total</span>
+                <strong>Rs. {{ total_price }}</strong>
+            </div>
+
+            <p class="checkout-summary-note">
+                Thank you for choosing to shop with BloomingDen.
+            </p>
+        </aside>
+
+    </div>
 </div>
-
-<h3>Order summary</h3>
-<ul class="order-summary-list">
-    {% for item in items %}
-        <li>{{ item.name }} × {{ item.quantity }} — Rs. {{ item.subtotal }}</li>
-    {% endfor %}
-</ul>
-<p><strong>Total: Rs. {{ total_price }}</strong></p>
-
-<form method="post" style="margin-top: 24px;">
-    {% csrf_token %}
-    <label>Name
-        <input type="text" name="name" required>
-    </label>
-    <label>Phone
-        <input
-            type="tel"
-            name="phone"
-            required
-            inputmode="tel"
-            pattern="(98|97|96)[0-9]{8}"
-            maxlength="10"
-            placeholder="98XXXXXXXX"
-        >
-    </label>
-    <label>Address
-        <textarea name="address" required></textarea>
-    </label>
-    <label>Payment method
-        <select name="payment_method">
-            <option value="cod">Cash on Delivery</option>
-            <option value="esewa">eSewa</option>
-        </select>
-    </label>
-    <button type="submit" class="btn" style="margin-top: 10px;">Place order</button>
-</form>
 {% endblock %}

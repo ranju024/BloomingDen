@@ -1,12 +1,61 @@
+
 {% extends "base.html" %}
+
+{% block title %}Log in | BloomingDen{% endblock %}
+
 {% block content %}
-<div class="page-section">
-  <h1>Log in</h1>
+<div class="account-page">
+
+    <div class="account-card">
+
+        <div class="account-heading">
+            <p class="account-eyebrow">Welcome back</p>
+            <h1>Good to see you again.</h1>
+            <p>Come back to your little corner of green.</p>
+        </div>
+
+        <form method="post" class="account-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="account-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="account-field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="account-help">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="account-field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="account-submit-btn">
+                Log in
+            </button>
+        </form>
+
+        <p class="account-switch">
+            New to BloomingDen?
+            <a href="{% url 'signup' %}">Create an account</a>
+        </p>
+
+    </div>
+
+    <div class="account-side-note">
+        <span class="account-side-line"></span>
+        <p>A little space for things that grow.</p>
+    </div>
+
 </div>
-<form method="post" style="max-width: 420px;">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn">Log in</button>
-</form>
-<p style="margin-top: 16px;">Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
 {% endblock %}
