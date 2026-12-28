@@ -1,48 +1,43 @@
 {% load static %}
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BloomingDen</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFFFFF">
+    <title>{% block title %}BloomingDen{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-  </head>
-  <body>
+</head>
+<body>
     {% if request.path == "/" %}
     <div id="welcome-intro">
-      <div class="intro-content">
-          <p>Welcome to</p>
-          <h1>BloomingDen</h1>
-          <span>A little space for things that grow.</span>
-      </div>
+        <div class="intro-content">
+            <p>Welcome to</p>
+            <h1>BloomingDen</h1>
+            <span>A little space for things that grow.</span>
+        </div>
     </div>
     {% endif %}
+
     <nav class="site-nav">
         <div class="nav-inner">
-
-            <a href="{% url 'home' %}" class="nav-brand">
-                BloomingDen
-            </a>
+            <a href="{% url 'home' %}" class="nav-brand">BloomingDen</a>
 
             <div class="nav-links">
                 {% if user.is_authenticated %}
-
                     {% if user.profile.role == "buyer" %}
                         <a href="{% url 'product_list' %}">Shop</a>
                         <a href="{% url 'listing_list' %}">Marketplace</a>
                         <a href="{% url 'my_orders' %}">My Orders</a>
-                        <!-- <a href="{% url 'conversation_list' %}">Inbox</a> -->
-
                     {% elif user.profile.role == "seller" %}
                         <a href="{% url 'listing_list' %}">Marketplace</a>
                         <a href="{% url 'seller_dashboard' %}">Dashboard</a>
                         <a href="{% url 'my_listings' %}">My Listings</a>
                         <a href="{% url 'seller_orders' %}">Orders</a>
-                        <!-- <a href="{% url 'conversation_list' %}">Inbox</a> -->
                     {% endif %}
-
                 {% else %}
                     <a href="{% url 'product_list' %}">Shop</a>
                     <a href="{% url 'listing_list' %}">Marketplace</a>
@@ -52,64 +47,50 @@
             </div>
 
             <div class="nav-actions">
-
-                <form action="{% url 'product_list' %}" method="get"
-                      class="nav-search">
-                    <input type="text" name="q"
-                          placeholder="Search..."
-                          value="{{ request.GET.q }}">
+                <form action="{% url 'product_list' %}" method="get" class="nav-search">
+                    <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}">
                     <button type="submit" aria-label="Search">⌕</button>
                 </form>
 
                 {% if user.is_authenticated %}
-                    <a href="{% url 'conversation_list' %}"
-                        class="nav-icon inbox-icon"
-                        aria-label="Inbox">
-                            ✉
-                            {% if unread_message_count %}
-                                <span class="notification-badge">
-                                    {{ unread_message_count }}
-                                </span>
-                            {% endif %}
-                        </a>
+                    <a href="{% url 'conversation_list' %}" class="nav-icon inbox-icon" aria-label="Inbox">
+                        ✉
+                        {% if unread_message_count %}
+                            <span class="notification-badge">{{ unread_message_count }}</span>
+                        {% endif %}
+                    </a>
                     {% if user.profile.role == "buyer" %}
-                        <a href="{% url 'cart_detail' %}"
-                          class="nav-icon" aria-label="Shopping cart">
+                        <a href="{% url 'cart_detail' %}" class="nav-icon" aria-label="Shopping cart">
                             ♧ <span>{{ cart_item_count }}</span>
                         </a>
-                        <a href="{% url 'my_orders' %}"
-                          class="nav-icon" aria-label="My account">♙</a>
+                        <a href="{% url 'my_orders' %}" class="nav-icon" aria-label="My account">♙</a>
                     {% elif user.profile.role == "seller" %}
-                        <a href="{% url 'seller_dashboard' %}"
-                          class="nav-icon" aria-label="My account">♙</a>
+                        <a href="{% url 'seller_dashboard' %}" class="nav-icon" aria-label="My account">♙</a>
                     {% endif %}
-
                     <form action="{% url 'logout' %}" method="post">
                         {% csrf_token %}
                         <button type="submit" class="nav-logout">Logout</button>
                     </form>
-
                 {% else %}
-                    <a href="{% url 'login' %}"
-                      class="nav-icon" aria-label="Login">♙</a>
+                    <a href="{% url 'login' %}" class="nav-icon" aria-label="Login">♙</a>
                 {% endif %}
-
             </div>
-
         </div>
     </nav>
-    <div class="container">
-      {% if messages %}
-      <div class="messages">
-        {% for message in messages %}
-        <p class="message {{ message.tags }}">{{ message }}</p>
-      {% endfor %}
-    </div>
-    {% endif %}
-      {% block content %} {% endblock %}
-    </div>
+
+    <main class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
     <footer>
-      <p>&copy; 2026 BloomingDen. Quality products, delivered with care.</p>
+        <p>&copy; 2026 BloomingDen. A little space for things that grow.</p>
     </footer>
 
     <div id="imageLightbox" class="image-lightbox">
@@ -119,43 +100,33 @@
 
     <script>
     document.addEventListener("DOMContentLoaded", function () {
-      const intro = document.getElementById("welcome-intro");
+        const intro = document.getElementById("welcome-intro");
 
-      if (!intro) return;
+        if (intro) {
+            if (localStorage.getItem("bloomingden_intro_seen")) {
+                intro.remove();
+            } else {
+                localStorage.setItem("bloomingden_intro_seen", "true");
+                setTimeout(function () {
+                    intro.classList.add("hide");
+                    setTimeout(function () {
+                        intro.remove();
+                    }, 1000);
+                }, 4000);
+            }
+        }
 
-      const isHome = window.location.pathname === "/";
-
-      if (!isHome || localStorage.getItem("bloomingden_intro_seen")) {
-          intro.remove();
-          return;
-      }
-
-      localStorage.setItem("bloomingden_intro_seen", "true");
-
-      setTimeout(function () {
-          intro.classList.add("hide");
-
-          setTimeout(function () {
-              intro.remove();
-          }, 1000);
-      }, 4000);
         const lightbox = document.getElementById("imageLightbox");
         const lightboxImage = document.getElementById("lightboxImage");
         const closeButton = document.querySelector(".image-lightbox-close");
 
         document.querySelectorAll(".image-lightbox-trigger").forEach(function (element) {
             element.addEventListener("click", function (event) {
-                event.preventDefault();
-
-                const image = this.tagName === "IMG"
-                    ? this
-                    : this.querySelector("img");
-
+                const image = this.tagName === "IMG" ? this : this.querySelector("img");
                 if (!image) return;
-
+                event.preventDefault();
                 lightboxImage.src = image.src;
                 lightboxImage.alt = image.alt || "";
-
                 lightbox.classList.add("active");
                 document.body.style.overflow = "hidden";
             });
@@ -168,20 +139,15 @@
         }
 
         closeButton.addEventListener("click", closeLightbox);
-
         lightbox.addEventListener("click", function (event) {
-            if (event.target === lightbox) {
-                closeLightbox();
-            }
+            if (event.target === lightbox) closeLightbox();
         });
-
         document.addEventListener("keydown", function (event) {
             if (event.key === "Escape" && lightbox.classList.contains("active")) {
                 closeLightbox();
             }
         });
     });
-    </script>    
-  </body>
+    </script>
+</body>
 </html>
-

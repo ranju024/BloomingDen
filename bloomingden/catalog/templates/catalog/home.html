@@ -1,39 +1,27 @@
 {% extends "base.html" %}
 
-{% block content %}
+{% block title %}BloomingDen | A little space for things that grow{% endblock %}
 
-<section class="home-hero">
+{% block content %}
+<section class="home-hero" aria-label="BloomingDen botanical collection">
     <div class="hero-image"></div>
 </section>
 
 <div class="home-collections">
-
     {% for collection in collections %}
     <section class="collection-section">
-
         <h2>{{ collection.name }}</h2>
-
         <div class="collection-grid">
             {% for product in collection.products %}
-            <a href="{% url 'product_detail' product.slug %}"
-               class="collection-item">
-
+            <a href="{% url 'product_detail' product.slug %}" class="collection-item">
                 {% if product.primary_image %}
-                    <img
-                        src="{{ product.primary_image.image.url }}"
-                        alt="{{ product.name }}"
-                    >
+                    <img src="{{ product.primary_image.image.url }}" alt="{{ product.name }}" loading="lazy">
                 {% endif %}
-
                 <p>{{ product.name }}</p>
-
             </a>
             {% endfor %}
         </div>
-
     </section>
     {% endfor %}
-
 </div>
-
 {% endblock %}
