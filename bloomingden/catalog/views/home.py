@@ -16,16 +16,44 @@ from ..models import (OrderItem, Product, Order, Category, Profile, PlantListing
 from ..cart import Cart
 
 import json
+import re
 import base64
 from ..esewa import build_payment_data, verify_response_signature, ESEWA_FORM_URL
 
 # Create your views here.
 
 def home(request):
-    products = Product.objects.filter(status="active")[:8]
+    collections = []
+
+    for name in ["Plants", "Flowers", "Bouquets"]:
+        category = Category.objects.filter(
+            name__iexact=name,
+            parent__isnull=True,
+            is_active=True,
+        ).first()
+
+        if not category:
+            continue
+
+        category_ids = [category.id]
+        category_ids.extend(
+            category.children.filter(is_active=True).values_list(
+                "id", flat=True
+            )
+        )
+
+        products = Product.objects.filter(
+            category_id__in=category_ids,
+            status="active",
+        ).prefetch_related("images")[:10]
+
+        collections.append({
+            "name": category.name,
+            "products": products,
+        })
 
     return render(request, "catalog/home.html", {
-        "products": products,
+        "collections": collections,
     })
 
 def signup(request):
@@ -133,34 +161,49 @@ def remove_from_cart(request, key):
     cart.remove(key)
     return redirect('cart_detail')
 
+
 @login_required
 def checkout(request):
-    ''' Handles checkout form submission and creates an order from the current cart'''
+    """Handles checkout form submission and creates an order from the current cart."""
     if request.user.profile.role != "buyer":
         messages.error(request, "Only buyers can checkout.")
         return redirect("home")
-    
+
     items, total_price = get_cart_data(request)
     if not items:
         messages.error(request, "Your cart is empty.")
-        return redirect('home') # if nth to check out
-    
-    if request.method == 'POST':
-        name = request.POST.get('name', '').strip()
-        phone = request.POST.get('phone', '').strip()
-        address = request.POST.get('address', '').strip()
-        payment_method = request.POST.get('payment_method', 'cod')
+        return redirect("home")
 
-        if not name or not phone or not address:  
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        address = request.POST.get("address", "").strip()
+        payment_method = request.POST.get("payment_method", "cod")
+
+        phone = re.sub(r"[\s-]", "", phone)
+
+        if not name or not phone or not address:
             messages.error(request, "Please fill in all delivery details.")
-            return render(
-                request, 
-                "catalog/checkout.html", 
-                {"items": items, "total_price": total_price},
+            return render(request, "catalog/checkout.html", {
+                "items": items,
+                "total_price": total_price,
+            })
+
+        if not re.fullmatch(r"(?:\+977)?9[678]\d{8}", phone):
+            messages.error(
+                request,
+                "Enter a valid Nepali mobile number."
             )
-        
+            return render(request, "catalog/checkout.html", {
+                "items": items,
+                "total_price": total_price,
+            })
+
+        if payment_method not in ["cod", "esewa"]:
+            messages.error(request, "Invalid payment method.")
+            return redirect("checkout")
+
         with transaction.atomic():
-            # Lock the products while checking stock
             product_ids = [item["id"] for item in items]
             products = {
                 product.id: product
@@ -170,42 +213,42 @@ def checkout(request):
                 )
             }
 
-            # validate every cart item
             for item in items:
                 product = products.get(item["id"])
+
                 if not product:
                     messages.error(
                         request,
-                        f"{item['name']} is no longer available.",
-                    )
-                if item["quantity"] > product.stock:
-                    messages.error(
-                        request, 
-                        f"Only {product.stock} unit of "
-                        f"{product.name} available.",
+                        f"{item['name']} is no longer available."
                     )
                     return redirect("cart_detail")
-                
+
+                if item["quantity"] > product.stock:
+                    messages.error(
+                        request,
+                        f"Only {product.stock} unit of "
+                        f"{product.name} available."
+                    )
+                    return redirect("cart_detail")
+
             calculated_total = Decimal("0.00")
+
             for item in items:
                 product = products[item["id"]]
-                calculated_total += (
-                    product.price * item["quantity"]
-                )
-
+                calculated_total += product.price * item["quantity"]
 
             order = Order.objects.create(
                 user=request.user,
                 name=name,
                 phone=phone,
                 address=address,
-                total_price=calculated_total, 
-                payment_method=payment_method
+                total_price=calculated_total,
+                payment_method=payment_method,
             )
 
-            # create a permanent record or every purchase product.
             for item in items:
                 product = products[item["id"]]
+
                 OrderItem.objects.create(
                     order=order,
                     product=product,
@@ -216,46 +259,33 @@ def checkout(request):
                     subtotal=product.price * item["quantity"],
                 )
 
-            # COD is considered 'ordered' immediately on checkout
-            # Online payments will redice stock after successful payment
             if payment_method == "cod":
                 for item in items:
                     product = products[item["id"]]
                     product.stock -= item["quantity"]
+
                     if product.stock == 0:
                         product.status = "out_of_stock"
+
                     product.save(
                         update_fields=["stock", "status", "updated_at"]
                     )
+
                 order.order_status = "confirmed"
                 order.save(update_fields=["order_status", "updated_at"])
 
-                # cOD order is complete enough to clear the cart now
                 request.session["cart"] = {}
                 request.session.modified = True
 
-                return redirect(
-                    "order_success",
-                    order_id=order.id,
-                )
-            
-        # for esewa, we keep the cart until payment succeeds.
-        if payment_method == "esewa":
-            return redirect(
-                "esewa_initiate",
-                order_id=order.id,
-            )
+                return redirect("order_success", order_id=order.id)
 
-        #otherwise
-        messages.error(request, "Invalid payment method.")
-        order.delete() # order not successful so remove it
-        return redirect("checkout")
-                  
+        if payment_method == "esewa":
+            return redirect("esewa_initiate", order_id=order.id)
+
     return render(request, "catalog/checkout.html", {
         "items": items,
-        "total_price": total_price
+        "total_price": total_price,
     })
-
 
 def esewa_initiate(request, order_id):
     order = get_object_or_404(Order, id=order_id)

@@ -868,3 +868,265 @@ input:focus, textarea:focus {
     border-radius: 6px;
     cursor: zoom-in;
 }
+
+/* Homepage */
+
+.home-hero {
+    width: 100%;
+    height: 75vh;
+    min-height: 450px;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    background-image: url("/media/home/hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.home-collections {
+    max-width: 1500px;
+    margin: 70px auto;
+    padding: 0 40px;
+}
+
+.collection-section {
+    margin-bottom: 80px;
+}
+
+.collection-section h2 {
+    font-family: 'Cormorant', serif;
+    font-size: 38px;
+    text-align: center;
+    color: #171717;
+    margin-bottom: 30px;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.collection-item {
+    text-decoration: none;
+    color: #171717;
+    text-align: center;
+}
+
+.collection-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.collection-item p {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.collection-item:hover img {
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .home-hero {
+        height: 55vh;
+        min-height: 300px;
+    }
+
+    .home-collections {
+        padding: 0 16px;
+        margin: 45px auto;
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+
+    .collection-section h2 {
+        font-size: 30px;
+    }
+}
+
+/* Welcome intro */
+
+#welcome-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)),
+        url("/media/home/intro.jpg") center/cover no-repeat;
+    color: white;
+    text-align: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro-content {
+    padding: 20px;
+}
+
+.intro-content p {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.intro-content h1 {
+    font-family: 'Cormorant', serif;
+    font-size: clamp(55px, 9vw, 100px);
+    margin: 0;
+}
+
+.intro-content span {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+#welcome-intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Navigation redesign */
+
+.site-nav {
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 18px 40px;
+    position: relative;
+    z-index: 100;
+}
+
+.nav-inner {
+    max-width: 1500px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-brand {
+    font-family: 'Cormorant', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #171717;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a,
+.nav-logout {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #171717;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-logout:hover {
+    color: #294333;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+}
+
+.nav-search {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+}
+
+.nav-search input {
+    width: 100px;
+    border: none;
+    outline: none;
+    padding: 7px 4px;
+    font-size: 12px;
+}
+
+.nav-search button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.nav-icon {
+    color: #171717;
+    text-decoration: none;
+    font-size: 21px;
+    white-space: nowrap;
+}
+
+.nav-icon span {
+    font-size: 11px;
+}
+
+.nav-actions form {
+    margin: 0;
+}
+
+.nav-logout {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .site-nav {
+        padding: 15px 18px;
+    }
+
+    .nav-inner {
+        grid-template-columns: 1fr auto;
+    }
+
+    .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-actions {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-search input {
+        width: 65px;
+    }
+
+    .nav-brand {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}

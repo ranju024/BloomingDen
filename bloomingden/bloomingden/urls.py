@@ -53,3 +53,5 @@ urlpatterns = [
 
 if settings.DEBUG:  # configure URLs for media
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+

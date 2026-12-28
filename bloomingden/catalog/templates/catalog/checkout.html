@@ -18,7 +18,15 @@
         <input type="text" name="name" required>
     </label>
     <label>Phone
-        <input type="text" name="phone" required>
+        <input
+            type="tel"
+            name="phone"
+            required
+            inputmode="tel"
+            pattern="(98|97|96)[0-9]{8}"
+            maxlength="10"
+            placeholder="98XXXXXXXX"
+        >
     </label>
     <label>Address
         <textarea name="address" required></textarea>

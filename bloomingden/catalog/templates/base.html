@@ -10,44 +10,83 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
   </head>
   <body>
-    <nav>
-      <div class="container">
-        <a href="/" class="nav-brand">BloomingDen</a>
-        <form action="{% url 'product_list' %}" method="get" class="nav-search">
-          <input type="text" name="q" placeholder="Search plants.." value="{{ request.GET.q }}">
-        </form>
-        <div class="nav-links">
-          {% if user.is_authenticated %}
-            {% if user.profile.role == "buyer" %}
-                <a href="{% url 'product_list' %}">Shop</a>
-                <a href="{% url 'listing_list' %}">Marketplace</a>
-                <a href="{% url 'cart_detail' %}" style="color: red;">
-                    Cart ({{ cart_item_count }})
-                </a>
-                <a href="{% url 'my_orders' %}">My Orders</a> 
-                <a href="{% url 'conversation_list' %}">Inbox</a>
-
-            {% elif user.profile.role == "seller" %}
-                <a href="{% url 'listing_list' %}">Marketplace</a>
-                <a href="{% url 'seller_dashboard' %}">Dashboard</a>
-                <a href="{% url 'my_listings' %}">My listings</a>
-                <a href="{% url 'seller_orders' %}">Orders</a>
-                <a href="{% url 'conversation_list' %}">Inbox</a>
-
-            {% endif %}
-              <span>Hi, {{ user.username }}</span>
-              <form action="{% url 'logout' %}" method="post" style="display:inline">
-                  {% csrf_token %}
-                  <button type="submit" class="link-button">Logout</button>
-              </form>
-          {% else %}
-            <a href="{% url 'product_list' %}">Shop</a>
-            <a href="{% url 'listing_list' %}">Marketplace</a>
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'signup' %}">Sign up</a>
-          {% endif %}
-        </div>
+    {% if request.path == "/" %}
+    <div id="welcome-intro">
+      <div class="intro-content">
+          <p>Welcome to</p>
+          <h1>BloomingDen</h1>
+          <span>A little space for things that grow.</span>
       </div>
+    </div>
+    {% endif %}
+    <nav class="site-nav">
+        <div class="nav-inner">
+
+            <a href="{% url 'home' %}" class="nav-brand">
+                BloomingDen
+            </a>
+
+            <div class="nav-links">
+                {% if user.is_authenticated %}
+
+                    {% if user.profile.role == "buyer" %}
+                        <a href="{% url 'product_list' %}">Shop</a>
+                        <a href="{% url 'listing_list' %}">Marketplace</a>
+                        <a href="{% url 'my_orders' %}">My Orders</a>
+                        <a href="{% url 'conversation_list' %}">Inbox</a>
+
+                    {% elif user.profile.role == "seller" %}
+                        <a href="{% url 'listing_list' %}">Marketplace</a>
+                        <a href="{% url 'seller_dashboard' %}">Dashboard</a>
+                        <a href="{% url 'my_listings' %}">My Listings</a>
+                        <a href="{% url 'seller_orders' %}">Orders</a>
+                        <a href="{% url 'conversation_list' %}">Inbox</a>
+                    {% endif %}
+
+                {% else %}
+                    <a href="{% url 'product_list' %}">Shop</a>
+                    <a href="{% url 'listing_list' %}">Marketplace</a>
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'signup' %}">Sign Up</a>
+                {% endif %}
+            </div>
+
+            <div class="nav-actions">
+
+                <form action="{% url 'product_list' %}" method="get"
+                      class="nav-search">
+                    <input type="text" name="q"
+                          placeholder="Search..."
+                          value="{{ request.GET.q }}">
+                    <button type="submit" aria-label="Search">⌕</button>
+                </form>
+
+                {% if user.is_authenticated %}
+                    {% if user.profile.role == "buyer" %}
+                        <a href="{% url 'cart_detail' %}"
+                          class="nav-icon" aria-label="Shopping cart">
+                            ♧ <span>{{ cart_item_count }}</span>
+                        </a>
+                        <a href="{% url 'my_orders' %}"
+                          class="nav-icon" aria-label="My account">♙</a>
+                    {% elif user.profile.role == "seller" %}
+                        <a href="{% url 'seller_dashboard' %}"
+                          class="nav-icon" aria-label="My account">♙</a>
+                    {% endif %}
+
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-logout">Logout</button>
+                    </form>
+
+                {% else %}
+                    <a href="{% url 'login' %}"
+                      class="nav-icon" aria-label="Login">♙</a>
+                {% endif %}
+
+            </div>
+
+        </div>
     </nav>
     <div class="container">
       {% if messages %}
@@ -70,6 +109,26 @@
 
     <script>
     document.addEventListener("DOMContentLoaded", function () {
+      const intro = document.getElementById("welcome-intro");
+
+      if (!intro) return;
+
+      const isHome = window.location.pathname === "/";
+
+      if (!isHome || localStorage.getItem("bloomingden_intro_seen")) {
+          intro.remove();
+          return;
+      }
+
+      localStorage.setItem("bloomingden_intro_seen", "true");
+
+      setTimeout(function () {
+          intro.classList.add("hide");
+
+          setTimeout(function () {
+              intro.remove();
+          }, 1000);
+      }, 4000);
         const lightbox = document.getElementById("imageLightbox");
         const lightboxImage = document.getElementById("lightboxImage");
         const closeButton = document.querySelector(".image-lightbox-close");

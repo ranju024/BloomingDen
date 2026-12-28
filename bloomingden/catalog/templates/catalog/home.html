@@ -1,22 +1,39 @@
 {% extends "base.html" %}
+
 {% block content %}
-<div class="hero">
-  <p class="eyebrow">Local delivery • Fresh daily</p>
-  <h1>catalog for every moment</h1>
-  <p>Handcrafted bouquets, delivered fresh across the valley.</p>
-  <a href="{% url 'shop' %}" class="btn">Shop now</a>
+
+<section class="home-hero">
+    <div class="hero-image"></div>
+</section>
+
+<div class="home-collections">
+
+    {% for collection in collections %}
+    <section class="collection-section">
+
+        <h2>{{ collection.name }}</h2>
+
+        <div class="collection-grid">
+            {% for product in collection.products %}
+            <a href="{% url 'product_detail' product.slug %}"
+               class="collection-item">
+
+                {% if product.primary_image %}
+                    <img
+                        src="{{ product.primary_image.image.url }}"
+                        alt="{{ product.name }}"
+                    >
+                {% endif %}
+
+                <p>{{ product.name }}</p>
+
+            </a>
+            {% endfor %}
+        </div>
+
+    </section>
+    {% endfor %}
+
 </div>
+
 {% endblock %}
-
-{% comment %} 
-<!-- {% extends "base.html" %}
-
-{% block content %}
-    <h1>Welcome to BloomingDen 🌸</h1>
-    <p>Affordable plants for every home.</p>
-    <h2>Our Mission</h2>
-    <p>
-      We want to make plants affordable so everyone can enjoy nature at home.
-    </p>
-{% endblock %} -->
-{% endcomment %} 
