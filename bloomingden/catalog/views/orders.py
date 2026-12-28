@@ -6,20 +6,61 @@ from ..models import Order, Vendor
 from ..decorators import seller_required
 
 
+# @login_required
+# def my_orders(request):
+#     orders = (
+#         Order.objects.filter(user=request.user).prefetch_related("items").order_by("-created_at")
+#         )
+#     return render(request, "catalog/orders/my_orders.html", {"orders": orders})
+
+
+# @login_required
+# def order_detail(request, pk):
+#     order = get_object_or_404(Order.objects.prefetch_related("items"), pk=pk, user=request.user)
+#     return render(
+#         request, "catalog/orders/order_detail.html", {"order": order}
+#     )
+
 @login_required
 def my_orders(request):
-    orders = (
-        Order.objects.filter(user=request.user).prefetch_related("items").order_by("-created_at")
-        )
-    return render(request, "catalog/orders/my_orders.html", {"orders": orders})
+    orders = list(
+        Order.objects.filter(user=request.user).order_by("pk")
+    )
+
+    for number, order in enumerate(orders, start=1):
+        order.customer_order_number = number
+
+    orders.reverse()
+
+    return render(
+        request,
+        "catalog/orders/my_orders.html",
+        {"orders": orders},
+    )
 
 
 @login_required
 def order_detail(request, pk):
-    order = get_object_or_404(Order.objects.prefetch_related("items"), pk=pk, user=request.user)
-    return render(
-        request, "catalog/orders/order_detail.html", {"order": order}
+    order = get_object_or_404(
+        Order.objects.prefetch_related("items"),
+        pk=pk,
+        user=request.user,
     )
+
+    customer_order_number = Order.objects.filter(
+        user=request.user,
+        pk__lte=order.pk,
+    ).count()
+
+    return render(
+        request,
+        "catalog/orders/order_detail.html",
+        {
+            "order": order,
+            "customer_order_number": customer_order_number,
+        },
+    )
+
 
 @seller_required
 def seller_orders(request):
