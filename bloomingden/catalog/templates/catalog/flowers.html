@@ -1,9 +1,12 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
-<div class="page-section">
-  <h1>Our catalog</h1>
-  <a href="{% url 'shop' %}" class="back-link tight">← Back to shop</a>
+<div class="botanical-page-heading">
+    <div>
+        <h1>Our catalog</h1>
+        <a href="{% url 'shop' %}" class="back-link tight">← Back to shop</a>
+    </div>
+    <div class="botanical-image-space botanical-flowers-image"></div>
 </div>
 <div class="product-grid">
   {% for flower in catalog %}

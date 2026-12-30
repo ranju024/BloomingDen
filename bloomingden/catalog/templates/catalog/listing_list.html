@@ -3,19 +3,20 @@
 
 {% block content %}
 <div class="marketplace-page">
-
     <section class="marketplace-header">
-        <div>
+        <div class="marketplace-header-copy">
             <p class="section-eyebrow">Give plants another home</p>
             <h1>The Plant Marketplace</h1>
             <p>Discover pre-loved plants looking for a new place to grow.</p>
+
+            {% if user.is_authenticated and user.profile.role == "seller" %}
+                <a href="{% url 'listing_create' %}" class="btn">
+                    List a plant
+                </a>
+            {% endif %}
         </div>
 
-        {% if user.is_authenticated and user.profile.role == "seller" %}
-            <a href="{% url 'listing_create' %}" class="btn">
-                List a plant
-            </a>
-        {% endif %}
+        <div class="botanical-image-space botanical-marketplace-image"></div>
     </section>
 
     <form method="get" class="marketplace-filter">

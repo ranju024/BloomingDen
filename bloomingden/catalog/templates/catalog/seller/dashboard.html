@@ -1,16 +1,17 @@
 {% extends "base.html" %}
-
 {% block content %}
+<section class="seller-dashboard-heading">
+    <div>
+        <p class="section-eyebrow">YOUR GROWING BUSINESS</p>
+        <h1>Seller Dashboard</h1>
+        <p>Manage your products and inventory.</p>
 
-<h1>Seller Dashboard</h1>
-
-<p>Manage your products and inventory.</p>
-
-<p>
-    <a href="{% url 'add_product' %}">
-        + Add Product
-    </a>
-</p>
+        <a href="{% url 'add_product' %}" class="btn">
+            + Add Product
+        </a>
+    </div>
+    <div class="botanical-image-space botanical-dashboard-image"></div>
+</section>
 
 <hr>
 
