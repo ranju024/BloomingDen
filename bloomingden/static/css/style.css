@@ -468,11 +468,6 @@ form .helptext {
     min-height: 470px;
     overflow: hidden;
 }
-.hero-image {
-    width: 100%;
-    height: 100%;
-    background: url("/media/home/hero.jpg") center 52% / cover no-repeat;
-}
 .home-collections {
     max-width: 1600px;
     margin: 95px auto;
@@ -1120,7 +1115,7 @@ table th {
     background: var(--green);
     color: white;
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 12px;
     text-decoration: none;
     transition: background .2s ease, color .2s ease;
 }
@@ -1152,7 +1147,7 @@ table th {
     display: block;
     color: var(--green);
     font-family: var(--sans);
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 500;
     letter-spacing: .19em;
     text-transform: uppercase;
@@ -1172,7 +1167,7 @@ table th {
     margin: 0;
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .seller-order-date-divider {
@@ -1231,7 +1226,7 @@ table th {
     margin: 5px 0 0;
     color: var(--ink);
     font-family: var(--serif);
-    font-size: 30px;
+    font-size: 33px;
     font-weight: 500;
     line-height: 1.1;
 }
@@ -1239,7 +1234,7 @@ table th {
 .seller-order-item-count {
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .seller-order-card-flower {
@@ -1303,7 +1298,7 @@ table th {
     margin: 0 0 7px;
     color: var(--ink);
     font-family: var(--serif);
-    font-size: 23px;
+    font-size: 26px;
     font-weight: 500;
     line-height: 1.15;
     overflow-wrap: anywhere;
@@ -1313,13 +1308,13 @@ table th {
     margin: 0 0 5px;
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .seller-order-unit-price {
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .seller-order-product-subtotal {
@@ -1333,7 +1328,7 @@ table th {
 .seller-order-product-subtotal span {
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: .05em;
     text-transform: uppercase;
 }
@@ -1341,7 +1336,7 @@ table th {
 .seller-order-product-subtotal strong {
     color: var(--green-dark);
     font-family: var(--sans);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
 }
@@ -1370,13 +1365,13 @@ table th {
     flex: 0 0 115px;
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .seller-order-detail-row strong {
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     line-height: 1.7;
     text-align: right;
@@ -1407,7 +1402,7 @@ table th {
     background: var(--green-soft);
     color: var(--green-dark);
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -1423,7 +1418,7 @@ table th {
     margin: 0 0 20px;
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
 }
 
@@ -1436,7 +1431,7 @@ table th {
 .seller-order-status-form label {
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
 }
 
@@ -1450,7 +1445,7 @@ table th {
     background: white;
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .seller-order-update-btn {
@@ -1463,7 +1458,7 @@ table th {
     background: var(--green);
     color: white;
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -1495,7 +1490,7 @@ table th {
     margin: 7px 0 0;
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.8;
 }
 
@@ -1518,13 +1513,13 @@ table th {
 .seller-order-payment-row span {
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .seller-order-payment-row strong {
     color: var(--green-dark);
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
     text-align: right;
 }
@@ -1535,7 +1530,7 @@ table th {
     border-top: 1px solid var(--line);
     color: var(--green);
     font-family: var(--serif);
-    font-size: 19px;
+    font-size: 21px;
     font-style: italic;
     text-align: center;
 }
@@ -1585,7 +1580,7 @@ table th {
     }
 
     .seller-order-card h2 {
-        font-size: 27px;
+        font-size: 30px;
     }
 
     .seller-order-product {
@@ -1600,7 +1595,7 @@ table th {
     }
 
     .seller-order-product-info h3 {
-        font-size: 21px;
+        font-size: 23px;
     }
 
     .seller-order-product-subtotal {
@@ -1617,6 +1612,11 @@ table th {
 
     .seller-order-detail-row span {
         flex-basis: 100px;
+    }
+
+    .seller-order-detail-row span,
+    .seller-order-detail-row strong {
+        font-size: 13px;
     }
 }
 
@@ -1637,102 +1637,6 @@ table th {
     .seller-order-product-image {
         width: 62px;
         height: 72px;
-    }
-}
-
-
-/* Seller order details - typography adjustment */
-
-.seller-order-eyebrow {
-    font-size: 10px;
-}
-
-.seller-order-header p {
-    font-size: 13px;
-}
-
-.seller-order-card h2 {
-    font-size: 33px;
-}
-
-.seller-order-item-count {
-    font-size: 12px;
-}
-
-.seller-order-product-info h3 {
-    font-size: 26px;
-}
-
-.seller-order-product-info p {
-    font-size: 13px;
-}
-
-.seller-order-unit-price {
-    font-size: 12px;
-}
-
-.seller-order-product-subtotal span {
-    font-size: 10px;
-}
-
-.seller-order-product-subtotal strong {
-    font-size: 14px;
-}
-
-.seller-order-detail-row span,
-.seller-order-detail-row strong {
-    font-size: 13px;
-}
-
-.seller-order-current-status {
-    font-size: 13px;
-}
-
-.seller-order-status-description {
-    font-size: 13px;
-}
-
-.seller-order-status-form label {
-    font-size: 12px;
-}
-
-.seller-order-status-form select {
-    font-size: 13px;
-}
-
-.seller-order-update-btn {
-    font-size: 12px;
-}
-
-.seller-order-delivered-note p {
-    font-size: 12px;
-}
-
-.seller-order-payment-row span,
-.seller-order-payment-row strong {
-    font-size: 12px;
-}
-
-.seller-order-payment-decoration {
-    font-size: 21px;
-}
-
-.seller-order-back {
-    font-size: 12px;
-}
-
-@media (max-width: 600px) {
-    .seller-order-product-info h3 {
-        font-size: 23px;
-    }
-
-    .seller-order-detail-row span,
-    .seller-order-detail-row strong {
-        font-size: 12px;
-    }
-
-    .seller-order-card h2 {
-        font-size: 30px;
     }
 }
 
