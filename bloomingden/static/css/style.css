@@ -119,6 +119,9 @@ p { margin: 0 0 1em; color: var(--muted); }
     font-size: 11px;
 }
 .nav-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 0 2px;
     border: 0;
     background: transparent;
@@ -130,6 +133,8 @@ p { margin: 0 0 1em; color: var(--muted); }
     position: relative;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 4px;
     color: var(--ink);
     font-size: 21px;
     line-height: 1;
@@ -478,46 +483,6 @@ form .helptext {
     height: 70px;
     object-fit: cover;
     cursor: zoom-in;
-}
-
-/* Homepage */
-.home-hero {
-    width: 100%;
-    height: min(78vh, 850px);
-    min-height: 470px;
-    overflow: hidden;
-}
-.home-collections {
-    max-width: 1600px;
-    margin: 95px auto;
-    padding: 0 48px;
-}
-.collection-section { margin-bottom: 105px; }
-.collection-section h2 {
-    margin-bottom: 34px;
-    color: var(--ink);
-    font-size: clamp(36px, 4vw, 52px);
-    text-align: center;
-}
-.collection-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 20px;
-}
-.collection-item { min-width: 0; color: var(--ink); text-align: center; }
-.collection-item img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    transition: opacity .25s ease;
-}
-.collection-item:hover img { opacity: .88; }
-.collection-item p {
-    margin: 12px 0 0;
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 22px;
 }
 
 /* Intro screen */
@@ -3759,6 +3724,7 @@ table th {
 }
 
 .collection-item:hover img {
+    opacity: .88;
     transform: scale(1.025);
 }
 
@@ -3877,27 +3843,8 @@ table th {
     stroke-linejoin: round;
 }
 
-.nav-icon {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    color: var(--ink);
-}
-
 .nav-icon:hover {
     color: var(--green);
-}
-
-.nav-search button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
 }
 
 /* Botanical image spaces */
