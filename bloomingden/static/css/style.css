@@ -2373,12 +2373,12 @@ table th {
 }
 
 .shop-product-info h2 {
-    margin: 0 0 12px;
+    margin: 0 0 7px;
     color: var(--ink);
     font-family: var(--serif);
-    font-size: 29px;
+    font-size: 21px;
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.25;
     overflow-wrap: anywhere;
 }
 
@@ -3950,4 +3950,839 @@ table th {
     .botanical-listings-image {
         display: none;
     }
+}
+
+
+/* =========================================
+   BLOOMINGDEN - FINAL DESIGN REFINEMENTS
+   ========================================= */
+
+/* Consistent typography */
+
+body {
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+body :is(h1, h2, h3, h4) {
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+}
+
+/* General heading sizes */
+
+body h1 {
+    font-size: clamp(27px, 3vw, 34px);
+}
+
+body h2 {
+    font-size: clamp(21px, 2.2vw, 25px);
+}
+
+body h3 {
+    font-size: 18px;
+}
+
+body h4 {
+    font-size: 15px;
+}
+
+/* Navbar */
+
+.nav-brand {
+    font-family: var(--sans) !important;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.7px;
+}
+
+.nav-links a,
+.nav-logout {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.nav-icon svg,
+.nav-search button svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* Homepage hero */
+
+.hero-content h1 {
+    font-family: var(--sans) !important;
+    font-size: clamp(36px, 4vw, 46px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1.12;
+}
+
+.hero-tagline {
+    margin: 15px 0 25px;
+    font-family: var(--sans) !important;
+    font-size: clamp(16px, 1.6vw, 19px);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+}
+
+.hero-btn {
+    min-height: 43px;
+    padding: 0 19px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.collection-heading h2 {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.collection-item p {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Shop page */
+
+.shop-page {
+    padding-top: 38px;
+}
+
+.shop-header {
+    gap: 30px;
+    padding-bottom: 18px;
+}
+
+.shop-header-copy h1 {
+    max-width: 620px;
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.2;
+}
+
+.shop-intro {
+    font-size: 13px;
+}
+
+.shop-controls {
+    gap: 12px;
+}
+
+.shop-product-grid {
+    gap: 28px 18px;
+}
+
+.shop-product-image {
+    aspect-ratio: 1 / 1;
+}
+
+.shop-product-info {
+    padding: 10px 0 0;
+}
+
+.shop-product-category {
+    margin-bottom: 4px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+.shop-product-info h2 {
+    margin-bottom: 7px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.shop-product-bottom {
+    gap: 8px;
+}
+
+.shop-product-price {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.shop-add-btn {
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.shop-filter-btn,
+.shop-clear-btn {
+    font-size: 11px;
+}
+
+/* Product detail */
+
+.product-detail-info h1 {
+    font-size: clamp(27px, 3vw, 35px);
+    line-height: 1.2;
+}
+
+.detail-price {
+    margin: 15px 0 22px;
+    font-size: 15px;
+}
+
+.product-description h3 {
+    font-size: 18px;
+}
+
+.related-products h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.related-products .product-grid {
+    gap: 18px;
+}
+
+.related-products .product-card-content {
+    padding: 10px 4px 4px;
+}
+
+.related-products .product-card h3 {
+    font-size: 16px;
+}
+
+/* Common form controls */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+label {
+    font-size: 12px;
+}
+
+button {
+    font-family: var(--sans);
+}
+
+/* Compact general page spacing */
+
+.page-section {
+    padding-top: 30px;
+}
+
+.empty-state {
+    padding: 55px 15px;
+}
+
+/* Responsive refinements */
+
+@media (max-width: 1000px) {
+    .shop-product-grid {
+        gap: 24px 16px;
+    }
+
+    .related-products .product-grid {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        font-size: 12px;
+    }
+
+    body h1 {
+        font-size: 27px;
+    }
+
+    body h2 {
+        font-size: 21px;
+    }
+
+    .nav-brand {
+        font-size: 19px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(34px, 10vw, 42px);
+        letter-spacing: -1px;
+    }
+
+    .hero-tagline {
+        font-size: 16px;
+    }
+
+    .shop-page {
+        padding-top: 25px;
+    }
+
+    .shop-header-copy h1 {
+        font-size: 27px;
+    }
+
+    .shop-product-grid {
+        gap: 22px 12px;
+    }
+
+    .shop-product-info {
+        padding-top: 8px;
+    }
+
+    .shop-product-info h2 {
+        font-size: 15px;
+    }
+
+    .shop-product-category {
+        font-size: 9px;
+    }
+
+    .shop-product-price {
+        font-size: 12px;
+    }
+
+    .shop-add-btn {
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .related-products .product-card h3 {
+        font-size: 15px;
+    }
+
+    .collection-item p {
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   BLOOMINGDEN - FINAL DESIGN REFINEMENTS
+======================================== */
+
+/* General typography */
+
+body {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+}
+
+/* Navigation */
+
+.nav-brand {
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.nav-links {
+    gap: 22px;
+}
+
+.nav-links a,
+.nav-logout {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.nav-actions {
+    gap: 15px;
+}
+
+.nav-search {
+    width: 125px;
+}
+
+.nav-search input {
+    font-size: 10px;
+}
+
+.nav-icon {
+    font-size: 19px;
+}
+
+/* General page headings */
+
+.container h1 {
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.container h2 {
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.container h3 {
+    font-size: 21px;
+    font-weight: 500;
+}
+
+/* Homepage hero */
+
+.hero-content {
+    padding-left: max(6vw, 45px);
+}
+
+.hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.hero-content h1 {
+    font-size: clamp(54px, 5.2vw, 76px);
+    font-weight: 500;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.hero-tagline {
+    margin: 17px 0 28px;
+    font-size: clamp(20px, 1.8vw, 27px);
+    font-style: normal;
+    font-weight: 400;
+}
+
+.hero-btn {
+    min-height: 44px;
+    padding: 0 21px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Homepage collections */
+
+.home-collections {
+    margin-top: 65px;
+    margin-bottom: 65px;
+}
+
+.collection-section {
+    margin-bottom: 65px;
+}
+
+.collection-heading {
+    gap: 22px;
+    margin-bottom: 27px;
+}
+
+.collection-heading h2 {
+    font-size: clamp(25px, 2.5vw, 34px);
+    font-weight: 500;
+}
+
+.collection-grid {
+    gap: 18px;
+}
+
+.collection-item p {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* Shop page */
+
+.shop-page {
+    padding-top: 35px;
+}
+
+.shop-header {
+    gap: 32px;
+}
+
+.shop-header h1 {
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.shop-intro {
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.shop-controls {
+    margin-bottom: 25px;
+    gap: 16px;
+}
+
+.shop-product-grid {
+    gap: 32px 20px;
+}
+
+.shop-product-image {
+    aspect-ratio: 1 / 1.08;
+}
+
+.shop-product-info {
+    padding-top: 11px;
+}
+
+.shop-product-category {
+    margin-bottom: 5px;
+    font-size: 9px;
+    letter-spacing: .1em;
+    font-weight: 500;
+}
+
+.shop-product-info h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.shop-product-bottom {
+    gap: 8px;
+}
+
+.shop-product-price {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.shop-add-btn {
+    padding: 8px 13px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* Marketplace product cards */
+
+.product-card-content {
+    padding-top: 10px;
+}
+
+.product-card h3,
+.marketplace-card h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.product-category {
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.product-price {
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+/* Product detail page */
+
+.product-detail-page > .product-detail-back {
+    margin: 18px 0 22px;
+    padding: 9px 15px;
+    font-size: 10px;
+}
+
+.product-detail {
+    gap: clamp(28px, 4vw, 65px);
+}
+
+.product-detail-info h1 {
+    margin-bottom: 9px;
+    font-size: clamp(36px, 3.5vw, 48px);
+    line-height: 1.08;
+}
+
+.product-detail-heading {
+    padding-bottom: 18px;
+}
+
+.product-detail-info .product-category {
+    margin-bottom: 9px;
+    font-size: 10px;
+}
+
+.product-detail-seller {
+    font-size: 11px;
+}
+
+.product-detail-price {
+    padding: 18px 0;
+}
+
+.product-detail-price-label,
+.product-detail-section-label {
+    font-size: 9px;
+}
+
+.product-detail-price p {
+    font-size: 20px;
+}
+
+.product-detail-description {
+    padding: 20px 0;
+}
+
+.product-detail-description h2 {
+    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.product-detail-description p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.product-detail-meta-row {
+    padding: 10px 0;
+}
+
+.product-detail-meta-row > span,
+.product-detail-meta-row strong {
+    font-size: 11px;
+}
+
+.product-purchase-area {
+    margin-top: 19px;
+}
+
+.product-purchase-btn {
+    min-height: 46px;
+    padding: 12px 16px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.product-purchase-note {
+    font-size: 15px;
+    font-style: normal;
+}
+
+/* Related products */
+
+.related-products {
+    margin-top: 75px;
+}
+
+.related-products-heading h2 {
+    font-size: 29px;
+}
+
+.related-products .product-grid {
+    gap: 18px;
+}
+
+.related-products .product-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.related-products .product-card-content {
+    padding: 10px 0 0;
+}
+
+.related-products .product-card h3 {
+    font-size: 20px;
+}
+
+.related-products .product-price {
+    font-size: 12px;
+}
+
+/* Buttons */
+
+.btn,
+.add-cart-btn {
+    min-height: 39px;
+    padding: 9px 15px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* Forms */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    font-size: 12px;
+}
+
+label {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.form-intro {
+    font-size: 12px;
+}
+
+/* Remove italic styling from existing decorative text */
+
+.seller-order-payment-decoration,
+.buyer-order-payment-decoration,
+.checkout-summary-note,
+.account-side-note p,
+.product-purchase-note,
+.hero-tagline {
+    font-style: normal;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 75px;
+    padding: 27px 20px;
+    font-size: 10px;
+}
+
+/* Responsive refinements */
+
+@media (max-width: 1000px) {
+    .nav-brand {
+        font-size: 27px;
+    }
+
+    .shop-product-grid {
+        gap: 28px 16px;
+    }
+
+    .product-detail-info h1 {
+        font-size: 39px;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero-content {
+        padding: 50px 25px 35px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(48px, 11vw, 65px);
+    }
+
+    .hero-tagline {
+        font-size: 21px;
+    }
+
+    .home-collections {
+        margin: 45px auto;
+        padding: 0 20px;
+    }
+
+    .collection-section {
+        margin-bottom: 45px;
+    }
+
+    .collection-heading {
+        margin-bottom: 20px;
+    }
+
+    .collection-heading h2 {
+        font-size: 26px;
+    }
+
+    .collection-grid {
+        gap: 18px 12px;
+    }
+
+    .collection-item p {
+        font-size: 18px;
+    }
+
+    .shop-header h1 {
+        font-size: 32px;
+    }
+
+    .shop-product-grid {
+        gap: 25px 13px;
+    }
+
+    .shop-product-info h2 {
+        font-size: 19px;
+    }
+
+    .shop-product-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .shop-add-btn {
+        padding: 7px 11px;
+    }
+
+    .product-detail-info h1 {
+        font-size: 36px;
+    }
+
+    .related-products {
+        margin-top: 55px;
+    }
+}
+
+@media (max-width: 400px) {
+    .nav-brand {
+        font-size: 24px;
+    }
+
+    .hero-content h1 {
+        font-size: 47px;
+    }
+
+    .shop-product-info h2 {
+        font-size: 18px;
+    }
+
+    .collection-item p {
+        font-size: 16px;
+    }
+}
+
+/* Unified buttons and icon labels */
+
+:root {
+    --control-font: var(--sans);
+    --control-size: 11px;
+    --control-weight: 500;
+    --control-spacing: .08em;
+}
+
+button,
+.btn,
+.add-cart-btn,
+.shop-add-btn,
+.shop-filter-btn,
+.hero-btn,
+.back-link,
+.product-purchase-btn,
+.nav-logout {
+    font-family: var(--control-font);
+    font-size: var(--control-size);
+    font-weight: var(--control-weight);
+    letter-spacing: var(--control-spacing);
+    text-transform: uppercase;
+}
+
+.nav-icon span {
+    font-family: var(--control-font);
+    font-size: var(--control-size);
+    font-weight: var(--control-weight);
+    letter-spacing: var(--control-spacing);
+    text-transform: uppercase;
 }
