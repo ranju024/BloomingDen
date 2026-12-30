@@ -5,7 +5,7 @@ from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.decorators import login_required
-from django.db.models import Q, Count
+from django.db.models import Q, Count, Prefetch
 from django.db import transaction
 from django.urls import reverse
 from decimal import Decimal, InvalidOperation
@@ -21,36 +21,54 @@ import base64
 from ..esewa import build_payment_data, verify_response_signature, ESEWA_FORM_URL
 
 # Create your views here.
-
 def home(request):
-    collections = []
+    active_products = (
+        Product.objects
+        .filter(status="active")
+        .select_related("seller", "category")
+        .prefetch_related("images")
+        .order_by("-created_at")
+    )
 
-    for name in ["Plants", "Flowers", "Bouquets"]:
-        category = Category.objects.filter(
-            name__iexact=name,
-            parent__isnull=True,
-            is_active=True,
-        ).first()
-
-        if not category:
-            continue
-
-        category_ids = [category.id]
-        category_ids.extend(
-            category.children.filter(is_active=True).values_list(
-                "id", flat=True
+    categories = (
+        Category.objects
+        .filter(is_active=True, products__status="active")
+        .distinct()
+        .order_by("sort_order", "name")
+        .prefetch_related(
+            Prefetch(
+                "products",
+                queryset=active_products,
+                to_attr="active_products",
             )
         )
+    )
 
-        products = Product.objects.filter(
-            category_id__in=category_ids,
-            status="active",
-        ).prefetch_related("images")[:10]
+    collections = []
 
-        collections.append({
-            "name": category.name,
-            "products": products,
-        })
+    for category in categories:
+        products = category.active_products
+
+        # Prefer one product from each seller before filling remaining slots.
+        selected = []
+        remaining = []
+        seen_sellers = set()
+
+        for product in products:
+            if product.seller_id not in seen_sellers:
+                selected.append(product)
+                seen_sellers.add(product.seller_id)
+            else:
+                remaining.append(product)
+
+        selected = (selected + remaining)[:6]
+
+        if selected:
+            collections.append({
+                "category": category,
+                "name": category.name,
+                "products": selected,
+            })
 
     return render(request, "catalog/home.html", {
         "collections": collections,

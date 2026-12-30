@@ -30,30 +30,37 @@
 </section>
 
 <div class="home-collections">
-    {% for collection in collections %}
-    <section class="collection-section">
-        <div class="collection-heading">
-            <span></span>
-            <h2>{{ collection.name }}</h2>
-            <span></span>
-        </div>
 
-        <div class="collection-grid">
-            {% for product in collection.products %}
-            <a href="{% url 'product_detail' product.slug %}" class="collection-item">
-                {% if product.primary_image %}
-                    <img
-                        src="{{ product.primary_image.image.url }}"
-                        alt="{{ product.name }}"
-                        loading="lazy"
-                    >
-                {% endif %}
-                <p>{{ product.name }}</p>
-            </a>
-            {% endfor %}
+    {% for collection in collections %}
+        <section class="collection-section">
+
+            <div class="collection-heading">
+                <h2>{{ collection.name }}</h2>
+
+                <a
+                    href="{% url 'product_list' %}?category={{ collection.category.slug }}"
+                    class="collection-explore"
+                >
+                    Explore more {{ collection.name|lower }}
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="shop-product-grid home-product-grid">
+                {% for product in collection.products %}
+                    {% include "catalog/includes/product_card.html" with product=product %}
+                {% endfor %}
+            </div>
+
+        </section>
+    {% empty %}
+        <div class="shop-empty-state">
+            <span>GROWING SOON</span>
+            <h2>Nothing to display just yet.</h2>
+            <p>New products will appear here as sellers add them.</p>
         </div>
-    </section>
     {% endfor %}
+
 </div>
 
 {% endblock %}

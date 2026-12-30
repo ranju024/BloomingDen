@@ -1,17 +1,23 @@
-
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Shop | BloomingDen{% endblock %}
 
 {% block content %}
+
 <div class="shop-page">
+
     <header class="shop-header">
         <div class="shop-header-copy">
             <p class="shop-eyebrow">GROW SOMETHING BEAUTIFUL</p>
+
             <h1>Find your little piece of green.</h1>
+
             <p class="shop-intro">
-                Explore plants and flowers, and find something lovely to bring home.
+                Explore plants, flowers, pots and little things
+                to bring home.
             </p>
+
             <div class="shop-header-line"></div>
         </div>
 
@@ -19,9 +25,10 @@
     </header>
 
     <section class="shop-controls">
+
         <div class="shop-results">
             <span>THE COLLECTION</span>
-            <p>{{ products.paginator.count }} items to explore</p>
+            <p>{{ product_count }} items to explore</p>
         </div>
 
         <form method="get" class="product-filter">
@@ -29,131 +36,95 @@
             <input
                 type="text"
                 name="q"
-                placeholder="Search plants..."
-                value="{{ request.GET.q }}"
+                placeholder="Search products..."
+                value="{{ search_query }}"
                 aria-label="Search products"
             >
 
             <select name="category" aria-label="Filter by category">
                 <option value="">All Categories</option>
+
                 {% for category in categories %}
                     <option
                         value="{{ category.slug }}"
-                        {% if request.GET.category == category.slug %}selected{% endif %}
-                    >{{ category.name }}</option>
+                        {% if selected_category == category.slug %}selected{% endif %}
+                    >
+                        {% if category.parent %}
+                            {{ category.parent.name }} / {{ category.name }}
+                        {% else %}
+                            {{ category.name }}
+                        {% endif %}
+                    </option>
                 {% endfor %}
             </select>
 
             <select name="sort" aria-label="Sort products">
-                <option value="">Sort by</option>
-                <option value="low" {% if request.GET.sort == "low" %}selected{% endif %}>
+                <option value="">Recently added</option>
+
+                <option
+                    value="low"
+                    {% if selected_sort == "low" %}selected{% endif %}
+                >
                     Price: Low to High
                 </option>
-                <option value="high" {% if request.GET.sort == "high" %}selected{% endif %}>
+
+                <option
+                    value="high"
+                    {% if selected_sort == "high" %}selected{% endif %}
+                >
                     Price: High to Low
                 </option>
             </select>
 
-            <button type="submit" class="shop-filter-btn">Apply</button>
+            <button type="submit" class="shop-filter-btn">
+                Apply
+            </button>
 
-            {% if request.GET.q or request.GET.category or request.GET.sort %}
-                <a href="{% url 'product_list' %}" class="shop-clear-btn">Clear</a>
+            {% if search_query or selected_category or selected_sort %}
+                <a
+                    href="{% url 'product_list' %}"
+                    class="shop-clear-btn"
+                >
+                    Clear
+                </a>
             {% endif %}
 
         </form>
+
     </section>
 
-    {% if products %}
-        <div class="shop-product-grid">
+    {% for section in category_sections %}
 
-            {% for product in products %}
-                <article class="shop-product-card">
+        <section class="shop-category-section">
 
-                    <a
-                        href="{% url 'product_detail' product.slug %}"
-                        class="shop-product-image"
-                    >
-                        {% if product.primary_image %}
-                            <img
-                                src="{{ product.primary_image.image.url }}"
-                                alt="{{ product.primary_image.alt_text|default:product.name }}"
-                                loading="lazy"
-                            >
-                        {% else %}
-                            <div class="shop-no-image">Image coming soon</div>
-                        {% endif %}
-                    </a>
+            <div class="shop-category-heading">
+                <h2>{{ section.category.name }}</h2>
+            </div>
 
-                    <div class="shop-product-info">
+            <div class="shop-product-grid">
 
-                        <p class="shop-product-category">
-                            {{ product.category.name }}
-                        </p>
+                {% for product in section.products %}
+                    {% include "catalog/includes/product_card.html" with product=product %}
+                {% endfor %}
 
-                        <h2>
-                            <a href="{% url 'product_detail' product.slug %}">
-                                {{ product.name }}
-                            </a>
-                        </h2>
+            </div>
 
-                        <div class="shop-product-bottom">
-                            <p class="shop-product-price">
-                                Rs. {{ product.price }}
-                            </p>
+        </section>
 
-                            {% if user.is_authenticated and user.profile.role == "buyer" %}
-                                {% if product.stock > 0 %}
-                                    <form
-                                        action="{% url 'add_to_cart' product.id %}"
-                                        method="post"
-                                    >
-                                        {% csrf_token %}
-                                        <button type="submit" class="shop-add-btn">
-                                            Add to cart <span>→</span>
-                                        </button>
-                                    </form>
-                                {% else %}
-                                    <p class="shop-out-of-stock">Out of stock</p>
-                                {% endif %}
-                            {% endif %}
-                        </div>
+    {% empty %}
 
-                    </div>
-                </article>
-            {% endfor %}
-
-        </div>
-
-        {% if products.has_previous or products.has_next %}
-            <nav class="shop-pagination" aria-label="Product pagination">
-
-                {% if products.has_previous %}
-                    <a href="?q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}&sort={{ request.GET.sort|urlencode }}&page={{ products.previous_page_number }}">
-                        ← Previous
-                    </a>
-                {% endif %}
-
-                <span>
-                    {{ products.number }} / {{ products.paginator.num_pages }}
-                </span>
-
-                {% if products.has_next %}
-                    <a href="?q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}&sort={{ request.GET.sort|urlencode }}&page={{ products.next_page_number }}">
-                        Next →
-                    </a>
-                {% endif %}
-
-            </nav>
-        {% endif %}
-
-    {% else %}
         <div class="shop-empty-state">
             <span>NOTHING GROWING HERE YET</span>
             <h2>No products found.</h2>
             <p>Try a different search or explore the full collection.</p>
-            <a href="{% url 'product_list' %}">Explore all products →</a>
+
+            <a href="{% url 'product_list' %}">
+                Explore all products →
+            </a>
         </div>
-    {% endif %}
+
+    {% endfor %}
 
 </div>
+
 {% endblock %}

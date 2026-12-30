@@ -131,54 +131,24 @@
         </div>
     </section>
 
-    {% if related_products %}
-        <section class="related-products">
 
-            <div class="related-products-heading">
-                <div>
-                    <span class="product-detail-section-label">MORE TO EXPLORE</span>
-                    <h2>You might also like</h2>
-                </div>
-                <a href="{% url 'product_list' %}">View all plants </a>
-            </div>
+{% if related_products %}
+    <section class="related-products">
 
-            <div class="product-grid">
+        <div class="related-products-heading">
+            <span class="product-detail-section-label">MORE TO EXPLORE</span>
+            <h2>You might also like</h2>
+        </div>
 
-                {% for item in related_products %}
-                    <article class="product-card">
+        <div class="shop-product-grid related-product-grid">
+            {% for item in related_products %}
+                {% include "catalog/includes/product_card.html" with product=item %}
+            {% endfor %}
+        </div>
 
-                        {% with image=item.primary_image %}
-                            <a href="{% url 'product_detail' item.slug %}" class="product-image-link">
-                                {% if image %}
-                                    <img
-                                        src="{{ image.image.url }}"
-                                        alt="{{ image.alt_text|default:item.name }}"
-                                        class="product-image"
-                                    >
-                                {% else %}
-                                    <span class="related-no-image">No image available</span>
-                                {% endif %}
-                            </a>
-                        {% endwith %}
+    </section>
+{% endif %}
 
-                        <div class="product-card-content">
-                            <p class="product-category">{{ item.category }}</p>
-
-                            <h3>
-                                <a href="{% url 'product_detail' item.slug %}">
-                                    {{ item.name }}
-                                </a>
-                            </h3>
-
-                            <p class="product-price">Rs. {{ item.price }}</p>
-                        </div>
-
-                    </article>
-                {% endfor %}
-
-            </div>
-        </section>
-    {% endif %}
 
 </div>
 {% endblock %}
