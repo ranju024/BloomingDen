@@ -1,21 +1,57 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}BloomingDen | A little space for things that grow{% endblock %}
 
 {% block content %}
-<section class="home-hero" aria-label="BloomingDen botanical collection">
-    <div class="hero-image"></div>
+
+<section class="home-hero">
+    <div class="hero-content">
+        <p class="hero-eyebrow">WELCOME TO</p>
+
+        <h1>BloomingDen</h1>
+
+        <p class="hero-tagline">
+            A little space for things that grow.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{% url 'product_list' %}" class="hero-btn hero-btn-primary">
+                Shop Plants
+            </a>
+
+            <a href="{% url 'listing_list' %}" class="hero-btn hero-btn-outline">
+                Explore Marketplace
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <img
+            src="{% static 'images/home/hero.jpg' %}"
+            alt="Pink bougainvillea flowers in a sunlit garden"
+        >
+    </div>
 </section>
 
 <div class="home-collections">
     {% for collection in collections %}
     <section class="collection-section">
-        <h2>{{ collection.name }}</h2>
+        <div class="collection-heading">
+            <span></span>
+            <h2>{{ collection.name }}</h2>
+            <span></span>
+        </div>
+
         <div class="collection-grid">
             {% for product in collection.products %}
             <a href="{% url 'product_detail' product.slug %}" class="collection-item">
                 {% if product.primary_image %}
-                    <img src="{{ product.primary_image.image.url }}" alt="{{ product.name }}" loading="lazy">
+                    <img
+                        src="{{ product.primary_image.image.url }}"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                    >
                 {% endif %}
                 <p>{{ product.name }}</p>
             </a>
@@ -24,4 +60,5 @@
     </section>
     {% endfor %}
 </div>
+
 {% endblock %}
