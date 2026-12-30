@@ -353,6 +353,25 @@ form .helptext {
 /* Product detail */
 .product-detail-page { max-width: 1400px; margin: 0 auto; padding-bottom: 20px; }
 .product-detail-page > .back-link { margin: 28px 0; }
+.product-detail-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 25px 0;
+    padding: 11px 20px;
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: white;
+    font-family: var(--sans);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+.product-detail-back:hover {
+    background: var(--green-dark);
+    color: white;
+}
 .product-detail {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
@@ -2337,8 +2356,8 @@ table th {
 
 .shop-product-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 48px 27px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 42px 24px;
 }
 
 .shop-product-card {
@@ -2349,7 +2368,7 @@ table th {
     position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 4.5;
     overflow: hidden;
     background: var(--surface);
 }
@@ -2431,23 +2450,24 @@ table th {
 }
 
 .shop-add-btn {
-    padding: 9px 0;
-    border: 0;
-    border-bottom: 1px solid var(--green);
-    background: transparent;
-    color: var(--green);
+    display: inline-block;
+    padding: 11px 20px;
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: white;
     font-family: var(--sans);
     font-size: 13px;
     cursor: pointer;
+    transition: background .2s ease;
 }
 
 .shop-add-btn span {
-    margin-left: 5px;
-    font-size: 17px;
+    display: none;
 }
 
 .shop-add-btn:hover {
-    color: var(--green-dark);
+    background: var(--green-dark);
+    color: white;
 }
 
 .shop-out-of-stock {
@@ -2619,76 +2639,6 @@ table th {
 
     .shop-product-info h2 {
         font-size: 21px;
-    }
-}
-
-/* Shop page refinements */
-
-/* Smaller product images */
-.shop-product-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 42px 24px;
-}
-
-.shop-product-image {
-    aspect-ratio: 4 / 4.5;
-}
-
-/* Green Add to Cart button */
-.shop-add-btn {
-    display: inline-block;
-    padding: 11px 20px;
-    border: 1px solid var(--green);
-    background: var(--green);
-    color: white;
-    font-size: 13px;
-    transition: background .2s ease;
-}
-
-.shop-add-btn:hover {
-    background: var(--green-dark);
-    color: white;
-}
-
-.shop-add-btn span {
-    display: none;
-}
-
-/* Product detail back button */
-.product-detail-back {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 25px 0;
-    padding: 11px 20px;
-    border: 1px solid var(--green);
-    background: var(--green);
-    color: white;
-    font-family: var(--sans);
-    font-size: 14px;
-    text-decoration: none;
-    transition: background .2s ease;
-}
-
-.product-detail-back:hover {
-    background: var(--green-dark);
-    color: white;
-}
-
-/* Mobile */
-@media (max-width: 1000px) {
-    .shop-product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .shop-product-grid {
-        gap: 32px 14px;
-    }
-
-    .shop-product-image {
-        aspect-ratio: 4 / 4.5;
     }
 }
 
