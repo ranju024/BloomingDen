@@ -3843,115 +3843,95 @@ table th {
     color: var(--green);
 }
 
-/* Botanical image spaces */
-
-.botanical-image-space {
-    width: 100%;
-    min-width: 0;
-    background: var(--paper);
-    overflow: hidden;
-}
-
-.botanical-shop-image {
-    min-height: 260px;
-}
-
-.shop-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    align-items: center;
-    gap: 45px;
-    text-align: left;
-}
-
-.shop-header-copy h1 {
-    margin-left: 0;
-}
-
-.shop-header-copy .shop-header-line {
-    margin-left: 0;
-}
-
-.botanical-marketplace-image {
-    width: 250px;
-    height: 190px;
-}
-
-.marketplace-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 250px;
-    align-items: center;
-}
-
-.marketplace-header-copy h1 {
-    margin: 4px 0 8px;
-}
-
-.botanical-page-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
-    align-items: center;
-    gap: 35px;
-    margin-bottom: 30px;
-}
-
-.botanical-flowers-image {
-    height: 180px;
-}
-
+/* Full-bleed botanical hero sections */
+.shop-header,
+.marketplace-header,
+.botanical-page-heading,
 .seller-dashboard-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
+    position: relative;
+    display: flex;
     align-items: center;
-    gap: 35px;
-    margin-bottom: 25px;
+    width: 100%;
+    min-height: 380px;
+    padding: 55px 7%;
+    overflow: hidden;
+    isolation: isolate;
 }
 
-.botanical-dashboard-image {
-    height: 180px;
+.shop-header > .botanical-image-space,
+.marketplace-header > .botanical-image-space,
+.botanical-page-heading > .botanical-image-space,
+.seller-dashboard-heading > .botanical-image-space {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
 }
 
-.botanical-listings-image {
-    flex: 0 0 220px;
-    height: 140px;
+.botanical-image-space img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.shop-header-copy,
+.marketplace-header-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
 }
 
 @media (max-width: 750px) {
-    .shop-header {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .botanical-shop-image {
-        min-height: 180px;
-    }
-
-    .marketplace-header {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .botanical-marketplace-image {
-        width: 100%;
-        height: 180px;
-    }
-
+    .shop-header,
+    .marketplace-header,
     .botanical-page-heading,
     .seller-dashboard-heading {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .botanical-flowers-image,
-    .botanical-dashboard-image {
-        height: 180px;
-    }
-
-    .botanical-listings-image {
-        display: none;
+        min-height: 320px;
+        padding: 35px 6%;
     }
 }
 
+/* Improve hero text readability */
+
+.shop-header::before,
+.marketplace-header::before,
+.botanical-page-heading::before,
+.seller-dashboard-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(20, 35, 23, 0.72) 0%,
+        rgba(20, 35, 23, 0.42) 48%,
+        rgba(20, 35, 23, 0.08) 100%
+    );
+    z-index: -1;
+}
+
+.shop-header-copy,
+.marketplace-header-copy,
+.botanical-page-heading > div:first-child,
+.seller-dashboard-heading > div:first-child {
+    color: #fff;
+}
+
+.shop-header h1,
+.marketplace-header h1,
+.botanical-page-heading h1,
+.seller-dashboard-heading h1 {
+    color: #fff;
+}
+
+.shop-header p,
+.marketplace-header p,
+.botanical-page-heading p,
+.seller-dashboard-heading p {
+    color: rgba(255, 255, 255, 0.92);
+}
 
 /* =========================================
    BLOOMINGDEN - FINAL DESIGN REFINEMENTS
