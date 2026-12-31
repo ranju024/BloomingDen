@@ -1,16 +1,27 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
 <section class="seller-dashboard-heading">
-    <div>
+    <div class="seller-dashboard-copy">
         <p class="section-eyebrow">YOUR GROWING BUSINESS</p>
         <h1>Seller Dashboard</h1>
-        <p>Manage your products and inventory.</p>
+
+        <p class="seller-desktop-intro">
+            Manage your products and inventory.
+        </p>
+
+        <p class="seller-mobile-intro">
+            Manage your products and inventory.
+        </p>
 
         <a href="{% url 'add_product' %}" class="btn">
             + Add Product
         </a>
     </div>
-    <div class="botanical-image-space botanical-dashboard-image"></div>
+
+    <div class="botanical-image-space botanical-dashboard-image">
+        <img src="{% static 'images/hero-garden.jpeg' %}" alt="A lush garden setting">
+    </div>
 </section>
 
 <hr>
@@ -39,18 +50,19 @@
 
 </div>
 
-<table border="1" cellpadding="10" cellspacing="0" width="100%">
-
-    <tr>
-        <th>Image</th>
-        <th>Name</th>
-        <th>Category</th>
-        <th>Price</th>
-        <th>Stock</th>
-        <th>Status</th>
-        <th>Actions</th>
-    </tr>
-
+<div class="dashboard-table-wrapper">
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+        
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        
     {% for product in products %}
 
     <tr>
@@ -88,7 +100,7 @@
             <a href="{% url 'delete_product' product.pk %}">
                 Delete
             </a>
-
+            
         </td>
 
     </tr>
@@ -96,15 +108,16 @@
     {% empty %}
 
     <tr>
-
+        
         <td colspan="7" align="center">
             No products yet.
         </td>
-
+        
     </tr>
-
+    
     {% endfor %}
-
-</table>
+    
+    </table>
+</div>
 
 {% endblock %}

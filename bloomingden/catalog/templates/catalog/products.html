@@ -18,6 +18,26 @@
                 to bring home.
             </p>
 
+            <p class="shop-mobile-intro">
+                {% if selected_category == "indoor-plants" %}
+                    Have a look at our indoor plant collection.
+                {% elif selected_category == "outdoor-plants" %}
+                    Have a look at our outdoor plant collection.
+                {% elif selected_category == "flowering-plants" %}
+                    Have a look at our flowering plant collection.
+                {% elif selected_category == "succulents-cacti" %}
+                    Have a look at our succulents and cacti collection.
+                {% elif selected_category == "herbs-edible-plants" %}
+                    Have a look at our herbs and edible plants collection.
+                {% elif selected_category == "pots-planters" or selected_category == "indoor-pots" or selected_category == "outdoor-planters" or selected_category == "hanging-planters" %}
+                    Have a look at our pots and planters collection.
+                {% elif selected_category == "gardening-supplies" or selected_category == "soil-potting-mix" or selected_category == "fertilizers-compost" or selected_category == "gardening-tools" or selected_category == "plant-care-essentials" %}
+                    Have a look at our gardening supplies collection.
+                {% else %}
+                    Have a look at our plant collection.
+                {% endif %}
+            </p>
+
             <div class="shop-header-line"></div>
         </div>
 

@@ -5449,3 +5449,250 @@ button,
     position: relative;
     top: -1px;
 }
+
+/* Homepage full-background hero */
+
+.home-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(500px, 72svh, 760px);
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--green-dark);
+}
+
+.hero-visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    z-index: -2;
+}
+
+.hero-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(20, 35, 23, 0.72) 0%,
+        rgba(20, 35, 23, 0.42) 50%,
+        rgba(20, 35, 23, 0.08) 100%
+    );
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 750px;
+    padding: 70px 7%;
+    color: #fff;
+}
+
+.hero-content h1,
+.hero-eyebrow,
+.hero-tagline {
+    color: #fff;
+}
+
+/* Keep Explore Marketplace visible over the hero image */
+
+.hero-btn-outline {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Mobile hero adjustments */
+
+@media (max-width: 750px) {
+
+    /* Shop, marketplace, category and seller dashboard heroes */
+
+    .shop-header,
+    .marketplace-header,
+    .botanical-page-heading,
+    .seller-dashboard-heading {
+        min-height: 280px;
+        padding: 30px 6%;
+    }
+
+    .shop-header h1,
+    .marketplace-header h1,
+    .botanical-page-heading h1,
+    .seller-dashboard-heading h1 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+        line-height: 1.15;
+    }
+
+    .shop-header p,
+    .marketplace-header p,
+    .botanical-page-heading p,
+    .seller-dashboard-heading p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* Homepage hero */
+
+    .home-hero {
+        height: 58svh;
+        min-height: 430px;
+        max-height: 520px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        padding: 35px 25px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.3rem, 10vw, 3.2rem);
+        line-height: 1.05;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.8rem;
+    }
+
+    .hero-tagline {
+        max-width: 280px;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .hero-visual img {
+        object-position: 60% center;
+    }
+}
+/* Mobile-only compact hero introductions */
+
+.shop-mobile-intro,
+.seller-mobile-intro {
+    display: none;
+}
+
+@media (max-width: 750px) {
+
+    /* Category pages */
+
+    .shop-header {
+        min-height: 260px;
+        padding: 30px 6%;
+        justify-content: center;
+    }
+
+    .shop-header-copy {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .shop-eyebrow,
+    .shop-header-copy h1,
+    .shop-intro,
+    .shop-header-line {
+        display: none;
+    }
+
+    .shop-mobile-intro {
+        display: inline-block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0;
+        padding: 12px 16px;
+        border-radius: 4px;
+        background: rgba(20, 35, 23, 0.45);
+        color: #fff;
+        font-size: clamp(14px, 3.8vw, 17px);
+        line-height: 1.5;
+        animation: hero-text-appear 0.7s ease both;
+    }
+
+    /* Seller dashboard */
+
+    .seller-dashboard-heading {
+        min-height: 260px;
+        padding: 30px 6%;
+    }
+
+    .seller-dashboard-copy {
+        width: 100%;
+    }
+
+    .seller-dashboard-copy .section-eyebrow,
+    .seller-dashboard-copy h1,
+    .seller-desktop-intro {
+        display: none;
+    }
+
+    .seller-mobile-intro {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 0 18px;
+        padding: 10px 14px;
+        border-radius: 4px;
+        background: rgba(20, 35, 23, 0.45);
+        color: #fff;
+        font-size: 15px;
+        line-height: 1.5;
+        animation: hero-text-appear 0.7s ease both;
+    }
+}
+
+@keyframes hero-text-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shop-mobile-intro,
+    .seller-mobile-intro {
+        animation: none;
+    }
+}
+
+/* Seller dashboard responsive table */
+
+.dashboard-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 25px;
+}
+
+.dashboard-table-wrapper table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+@media (max-width: 750px) {
+    .dashboard-table-wrapper {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .dashboard-table-wrapper table {
+        min-width: 720px;
+    }
+}
