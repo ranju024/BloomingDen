@@ -21,7 +21,32 @@
             <div class="shop-header-line"></div>
         </div>
 
-        <div class="botanical-image-space botanical-shop-image"></div>
+        <div class="botanical-image-space botanical-shop-image">
+            {% if selected_category == "indoor-plants" %}
+                <img src="{% static 'images/indoor-plants-hero.jpeg' %}" alt="A contemporary indoor plant collection">
+
+            {% elif selected_category == "outdoor-plants" %}
+                <img src="{% static 'images/outdoor-plants-hero.jpeg' %}" alt="A lush outdoor garden">
+
+            {% elif selected_category == "flowering-plants" %}
+                <img src="{% static 'images/flowering-plants-hero.jpeg' %}" alt="Flowering plants in a garden">
+
+            {% elif selected_category == "succulents-cacti" %}
+                <img src="{% static 'images/succulents-cacti-hero.jpeg' %}" alt="A collection of succulents and cacti">
+
+            {% elif selected_category == "herbs-edible-plants" %}
+                <img src="{% static 'images/herbs-edible-hero.jpeg' %}" alt="A fresh herb and edible plant garden">
+
+            {% elif selected_category == "pots-planters" or selected_category == "indoor-pots" or selected_category == "outdoor-planters" or selected_category == "hanging-planters" %}
+                <img src="{% static 'images/pots-planters-hero.jpeg' %}" alt="A collection of contemporary pots and planters">
+
+            {% elif selected_category == "gardening-supplies" or selected_category == "soil-potting-mix" or selected_category == "fertilizers-compost" or selected_category == "gardening-tools" or selected_category == "plant-care-essentials" %}
+                <img src="{% static 'images/gardening-supplies-hero.jpeg' %}" alt="A gardener's workspace with tools and supplies">
+
+            {% else %}
+                <img src="{% static 'images/shop-hero.jpeg' %}" alt="A beautifully arranged modern plant shop">
+            {% endif %}
+        </div> 
     </header>
 
     <section class="shop-controls">
