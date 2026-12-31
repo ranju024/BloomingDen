@@ -5,6 +5,7 @@ from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.decorators import login_required
+from django.core.cache import cache
 from django.db.models import Q, Count, Prefetch
 from django.db import transaction
 from django.urls import reverse
@@ -22,53 +23,60 @@ from ..esewa import build_payment_data, verify_response_signature, ESEWA_FORM_UR
 
 # Create your views here.
 def home(request):
-    active_products = (
-        Product.objects
-        .filter(status="active")
-        .select_related("seller", "category")
-        .prefetch_related("images")
-        .order_by("-created_at")
-    )
+    def get_collections():
+        active_products = (
+            Product.objects
+            .filter(status="active")
+            .select_related("seller", "category")
+            .prefetch_related("images")
+            .order_by("-created_at")
+        )
 
-    categories = (
-        Category.objects
-        .filter(is_active=True, products__status="active")
-        .distinct()
-        .order_by("sort_order", "name")
-        .prefetch_related(
-            Prefetch(
-                "products",
-                queryset=active_products,
-                to_attr="active_products",
+        categories = (
+            Category.objects
+            .filter(is_active=True, products__status="active")
+            .distinct()
+            .order_by("sort_order", "name")
+            .prefetch_related(
+                Prefetch(
+                    "products",
+                    queryset=active_products,
+                    to_attr="active_products",
+                )
             )
         )
+
+        collections = []
+
+        for category in categories:
+            products = category.active_products
+            selected = []
+            remaining = []
+            seen_sellers = set()
+
+            for product in products:
+                if product.seller_id not in seen_sellers:
+                    selected.append(product)
+                    seen_sellers.add(product.seller_id)
+                else:
+                    remaining.append(product)
+
+            selected = (selected + remaining)[:6]
+
+            if selected:
+                collections.append({
+                    "category": category,
+                    "name": category.name,
+                    "products": selected,
+                })
+
+        return collections
+
+    collections = cache.get_or_set(
+        "homepage_collections",
+        get_collections,
+        timeout=300,
     )
-
-    collections = []
-
-    for category in categories:
-        products = category.active_products
-
-        # Prefer one product from each seller before filling remaining slots.
-        selected = []
-        remaining = []
-        seen_sellers = set()
-
-        for product in products:
-            if product.seller_id not in seen_sellers:
-                selected.append(product)
-                seen_sellers.add(product.seller_id)
-            else:
-                remaining.append(product)
-
-        selected = (selected + remaining)[:6]
-
-        if selected:
-            collections.append({
-                "category": category,
-                "name": category.name,
-                "products": selected,
-            })
 
     return render(request, "catalog/home.html", {
         "collections": collections,

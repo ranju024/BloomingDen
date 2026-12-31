@@ -1,74 +1,94 @@
 from django.shortcuts import render, get_object_or_404
 from django.db.models import Q, Prefetch
+from django.core.cache import cache
+import hashlib
 
 from ..models import Product, Category
 
-
 def product_list(request):
-    products = (
-        Product.objects
-        .filter(status="active")
-        .select_related("category", "seller")
-    )
-
     q = request.GET.get("q", "").strip()
     category_slug = request.GET.get("category", "").strip()
     sort = request.GET.get("sort", "").strip()
 
-    if q:
-        products = products.filter(
-            Q(name__icontains=q) |
-            Q(description__icontains=q)
+    cache_data = f"{q}:{category_slug}:{sort}"
+    cache_hash = hashlib.md5(cache_data.encode()).hexdigest()
+    version = cache.get("catalog_cache_version", 1)
+    cache_key = f"product_list_{version}_{cache_hash}"
+
+    def get_product_data():
+        products = (
+            Product.objects
+            .filter(status="active")
+            .select_related("category", "seller")
         )
 
-    if category_slug:
-        products = products.filter(category__slug=category_slug)
+        if q:
+            products = products.filter(
+                Q(name__icontains=q) |
+                Q(description__icontains=q)
+            )
 
-    if sort == "low":
-        products = products.order_by("price", "-created_at")
-    elif sort == "high":
-        products = products.order_by("-price", "-created_at")
-    else:
-        products = products.order_by("-created_at")
+        if category_slug:
+            products = products.filter(category__slug=category_slug)
 
-    category_queryset = (
-        Category.objects
-        .filter(is_active=True, products__in=products)
-        .distinct()
-        .order_by("sort_order", "name")
-        .prefetch_related(
-            Prefetch(
-                "products",
-                queryset=products.prefetch_related("images"),
-                to_attr="listed_products",
+        if sort == "low":
+            products = products.order_by("price", "-created_at")
+        elif sort == "high":
+            products = products.order_by("-price", "-created_at")
+        else:
+            products = products.order_by("-created_at")
+
+        category_queryset = (
+            Category.objects
+            .filter(is_active=True, products__in=products)
+            .distinct()
+            .order_by("sort_order", "name")
+            .prefetch_related(
+                Prefetch(
+                    "products",
+                    queryset=products.prefetch_related("images"),
+                    to_attr="listed_products",
+                )
             )
         )
+
+        category_sections = []
+        product_count = 0
+
+        for category in category_queryset:
+            category_products = category.listed_products
+
+            if category_products:
+                category_sections.append({
+                    "category": category,
+                    "products": category_products,
+                })
+                product_count += len(category_products)
+
+        categories = list(
+            Category.objects
+            .filter(is_active=True)
+            .select_related("parent")
+            .order_by("sort_order", "name")
+        )
+
+        return {
+            "category_sections": category_sections,
+            "product_count": product_count,
+            "categories": categories,
+        }
+
+    data = cache.get_or_set(
+        cache_key,
+        get_product_data,
+        timeout=300,
     )
-
-    category_sections = []
-    product_count = 0
-
-    for category in category_queryset:
-        category_products = category.listed_products
-
-        if category_products:
-            category_sections.append({
-                "category": category,
-                "products": category_products,
-            })
-            product_count += len(category_products)
-
-    categories = Category.objects.filter(
-        is_active=True
-    ).select_related("parent").order_by("sort_order", "name")
 
     return render(
         request,
         "catalog/products.html",
         {
-            "category_sections": category_sections,
-            "product_count": product_count,
-            "categories": categories,
+            **data,
             "search_query": q,
             "selected_category": category_slug,
             "selected_sort": sort,
